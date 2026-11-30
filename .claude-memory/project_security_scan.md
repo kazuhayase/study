@@ -33,7 +33,7 @@ Dependabot API は OSV API で代替。`gh api repos/kazuhayase/study/dependabot
 
 | パッケージ | バージョン | CVE | 状況 |
 |---|---|---|---|
-| chromadb | 1.5.9 | CVE-2026-45829 (CRITICAL) + CVE-2026-45833 (HIGH) | 2026-10-26時点で両方とも修正版なし。trust_remote_code=True を使わなければ攻撃不可。PyPI新バージョンが出たらアップグレード。 |
+| chromadb | 1.5.9 | CVE-2026-45829 (CRITICAL) + CVE-2026-45833/45830/45832 (HIGH) | 2026-11-30時点で全て修正版なし。CVE-2026-45832 (CVSS 8.8, V1 collection-level endpoints bypass authorization) を2026-11-30に追記。trust_remote_code=True 使用禁止。 |
 | axios | ^1.20.0 (3ファイル, 2026-10-24に1.16.1から更新) | 1.20.0はFIX版 | 1.20.0はCVE-2026-101901等複数の2026 advisoryの修正版。安全確認済み(2026-10-26)。 |
 | socket.io / socket.io-client | ^4.7.4 → ^4.8.0 (2ファイル, 2026-10-26に更新) | CVE-2026-59725 (High, CVSS 7.5) | 4.7.4はEngine.IOポーリング接続消耗によるDoS。4.8.0で修正版(Mendの情報)。streaming-chat-app×2で更新済み。 |
 | torch / setuptools | torch==2.11.0 / setuptools<82 (LLM/openmythos-test) | GHSA-rrmf-rvhw-rf47 / GHSA-h35f-9h28-mq5c, GHSA-xmj3-9gf7-h52w | サードパーティ open-mythos==0.5.0 がtorch==2.11.0を厳密ピン→setuptools<82強制。open-mythosの新版待ち。いずれもローカルアクセス前提の低リスク。 |
@@ -90,6 +90,23 @@ push時に他マシンの2026-10-19スキャン(chromadb CVE-2026-45833追記)�
 - `LLM/DA-Elyza2024/javascript/streaming-chat-app/package.json` — socket.io/socket.io-client 4.7.4→4.8.0
 - `LLM/act-MLS2024/javascript/streaming-chat-app/package.json` — 同上
 - `LLM/DA-Elyza2024/python/requirements.txt` — chromadb CVEコメント日付更新(2026-10-24→2026-10-26)
+
+## 週次自動スキャン（2026-11-30 Cowork環境）
+
+**OSV API ブロック継続**: `api.osv.dev` は依然プロキシ(403)でブロック。WebSearchで代替確認。
+
+**新発見CVE:**
+- chromadb: CVE-2026-45832 (HIGH, CVSS 8.8) — V1 collection-level endpoints bypass authorization。PyPI 1.5.9まで全て影響。修正版なし。requirements.txtに追記済み。
+
+**静的解析結果**: 新規問題なし
+- voyage_sample.py: プレースホルダーコメント（本物のキーなし）
+- compare_models.py: `api_key="ollama"` はOllamaのダミー値で問題なし
+- R/DS/test_rev.R: setwd行は既にコメントアウト済み
+
+**axios 1.20.0**: 引き続き安全（全既知CVEは 1.16.0以前で修正済み）
+
+**修正ファイル（1件）**:
+- `LLM/DA-Elyza2024/python/requirements.txt` — CVE-2026-45832追記、日付更新(2026-11-23→2026-11-30)
 
 **Why:** Dependabot cross-checkは「OSVはrequirements.txt/package.jsonしか見ない」という既存の
 Mac向けメモの想定を裏付けた。次回以降もlockファイル(poetry.lock/uv.lock)を必ず含めてスキャンする。
