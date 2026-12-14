@@ -1,10 +1,10 @@
 beautifulsoup4==4.12.3
-# SECURITY: GHSA-f4j7-r4q5-qw2c / CVE-2026-45829 (CRITICAL) - pre-auth code injection via trust_remote_code=True. No fix as of 2026-12-07.
-# SECURITY: GHSA-36p7-vc44-83pf / CVE-2026-45833 (CRITICAL) - authenticated code injection via UPDATE_COLLECTION permission. No fix as of 2026-12-07.
-# SECURITY: GHSA-xph7-9rjv-w5fr / CVE-2026-45831 (HIGH) - SimpleRBACAuthorizationProvider does not scope permissions to tenant/database/collection. No fix as of 2026-12-07.
-# SECURITY: GHSA-2wm9-hf6c-p5cr / CVE-2026-45830 (HIGH) - authenticated users can read/write/update/delete any tenant's collection. No fix as of 2026-12-07.
-# SECURITY: CVE-2026-45832 (HIGH, CVSS 8.8) - V1 collection-level endpoints bypass authorization. No fix as of 2026-12-07.
-# No fixed version available as of 2026-12-07 (latest PyPI: 1.5.9; upstream fix not yet released). Do NOT use trust_remote_code=True.
+# SECURITY: GHSA-f4j7-r4q5-qw2c / CVE-2026-45829 (CRITICAL) - pre-auth code injection via trust_remote_code=True. No fix as of 2026-12-14.
+# SECURITY: GHSA-36p7-vc44-83pf / CVE-2026-45833 (CRITICAL) - authenticated code injection via UPDATE_COLLECTION permission. No fix as of 2026-12-14.
+# SECURITY: GHSA-xph7-9rjv-w5fr / CVE-2026-45831 (HIGH) - SimpleRBACAuthorizationProvider does not scope permissions to tenant/database/collection. No fix as of 2026-12-14.
+# SECURITY: GHSA-2wm9-hf6c-p5cr / CVE-2026-45830 (HIGH) - authenticated users can read/write/update/delete any tenant's collection. No fix as of 2026-12-14.
+# SECURITY: CVE-2026-45832 (HIGH, CVSS 8.8) - V1 collection-level endpoints bypass authorization. No fix as of 2026-12-14.
+# No fixed version available as of 2026-12-14 (latest PyPI: 1.5.9; upstream fix not yet released). Do NOT use trust_remote_code=True.
 chromadb==1.5.9
 fastapi==0.112.2
 fire==0.5.0
