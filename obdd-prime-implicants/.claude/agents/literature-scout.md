@@ -13,3 +13,5 @@ docs/background.md first).
   whether it applies to *monotone / upward-closed* inputs and to which variable-ordering regime.
 - Clearly separate "verified in the text" from "inferred". Never invent citations.
 - Append findings to docs/notes.md under a dated heading.
+- Full-text access: follow "Literature API access" in CLAUDE.md (OpenAlex / Semantic Scholar;
+  never Unpaywall, never send the user's email to any API).

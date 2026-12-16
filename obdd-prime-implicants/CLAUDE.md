@@ -54,3 +54,14 @@ Rules:
 - Small-n computation is evidence, never proof of an asymptotic statement. Say so when reporting.
 - When a literature claim is used, record the source (paper + theorem number) in `docs/notes.md`.
 - Distinguish **size** questions (OBDD of PI(f)) from **time** questions (PRIME-POSITIVE / DIFF blow-up).
+
+## Literature API access (decided 2026-12-17)
+
+- Find open-access full text via **OpenAlex** (`best_oa_location` / `open_access.oa_url`) or
+  **Semantic Scholar** (`openAccessPdf` field). Do **not** use Unpaywall: it requires a real email
+  address, and the user's email must not be sent to third-party APIs.
+- Semantic Scholar: if `$SEMANTIC_SCHOLAR_API_KEY` is set, send it as the `x-api-key` header
+  (avoids 429 rate limits); otherwise back off and retry sparingly.
+- DBLP's web API may be blocked by an anti-bot challenge; fall back to OpenAlex title search.
+- If a paper's full text is unreachable (e.g. ScienceDirect 403), record it as "not verified" and
+  ask the user; they can fetch it in their browser.

@@ -33,3 +33,11 @@
 
 ## Phase 5 — Write-up
 - Note / arXiv preprint; cite Hayase–Imai, Coudert, Nakamura et al., Razgon.
+
+## Follow-up directions noted 2026-12-17
+- Explainable AI: for monotone classifiers compiled to OBDD, sufficient reasons (PI-explanations,
+  Shih–Choi–Darwiche line) are minimal true points; G_m (slice) suggests the set of all explanations
+  can be exponential for every order even when the classifier OBDD is small. Check the XAI
+  literature (sufficient reasons / prime-implicant explanations of OBDD classifiers, monotone
+  classifiers) for whether this is known and how to phrase it as a motivation/corollary.
+- Fault-tree analysis: minimal cut sets of coherent structure functions = PI(f) (Rauzy line).
