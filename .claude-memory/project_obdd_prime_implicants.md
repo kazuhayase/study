@@ -21,3 +21,4 @@ type: project
 - 未解決のまま: 出力サイズ依存の時間（PRIME-POSITIVE）、指数の定数改善、Lean 形式化（段階4）
 - 実験基盤: `experiments/`（uv の Python 3.13 venv、dd==0.6.0 autoref。dd は complemented edge を使うので素朴なノード数カウントは過少になる点に注意）
 - push は未実施（ユーザー確認待ち）
+- 2026-12-17: 文献APIは OpenAlex / Semantic Scholar を使い、Unpaywall は使わない（メール送信不可のため。CLAUDE.md に記載）。ユーザーは G_m と説明可能AI（単調分類器の PI 説明）の関連に関心あり → docs/plan.md に次の方向として記録。Q 定式化の確認と push の可否はまだ回答待ち
