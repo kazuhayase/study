@@ -163,3 +163,18 @@ Bottom line: the Coudert-citation gap is now closed (both full lists screened), 
 is closed (verified general-case "no", confirmed silent on monotone case). The only remaining gaps
 are Nikolskaia 2001 (paywalled, unverifiable this pass) and Wegener/Bollig's book treatment (not
 pursued, out of scope for this follow-up). No literature result resolves Q.
+
+## 2026-12-16 — Phase 1 preparation (experimenter) — evidence only, not proof
+
+- Tooling: experiments/obddpi.py (Python 3.13, dd==0.6.0 autoref; sizes include both terminals).
+  dd.autoref uses complemented edges; naive node counting undercounts (regression test added).
+- Cross-check: all monotone f on n ≤ 4 × all orders: dd sizes of f and χPI == subfunction counting,
+  PI == brute force (pytest 7 passed). n = 5 (7581 f × 120 orders) ratio scan: max ratio is the
+  trivial constant-1 function ((n+2)/2); largest difference size_f = 6, size_χPI = 13.
+- ¬χ(IS(M_k)), k = 2..7 (results/is_mesh.csv): row-major f = 8, 31, 92, 243, 584, 1322 vs
+  χPI = 11, 35, 79, 149, 251, 391; sifted at k = 7: f 968, χPI 348; a random order at k = 7:
+  f 351145 vs χPI 727. Direction consistent with Hayase 1996 Thm 3.3 (f large, PI small).
+- G_m (slice), m = 3..20 (results/family_gm.csv), order π0: size_f = 19 … 1827,
+  size_χPI = 32 … 678068; subfunctions of χPI at the a|y cut = 8, 11, 19, 24, 48, 69, 139, 223,
+  477, 807, … 167985 (m = 20), above the predicted C(m,k+1)/p. These cut counts agree with two
+  independent scratch implementations (main session, proof-critic).

@@ -1,0 +1,314 @@
+{
+  "metadata": {
+    "script": "experiments/ratio_summary.py",
+    "parameters": {
+      "min_n": 1,
+      "max_n": 5,
+      "seed": 0
+    },
+    "git_commit": "cc0b1a529d709cb29828cc28213f5ba239865a03",
+    "timestamp": "2026-12-16T13:13:13+0900",
+    "note": "Same variable order pi used for f and chi(PI(f)) (Q-same regime). ALL n! orders and ALL monotone functions on n variables enumerated exhaustively (no sampling). Small-n exhaustive data is evidence, not proof, of any asymptotic statement."
+  },
+  "results": [
+    {
+      "n": 1,
+      "n_functions": 3,
+      "n_orders": 1,
+      "n_checked": 3,
+      "max_ratio": 1.5,
+      "max_ratio_argmax": {
+        "n": 1,
+        "table": [
+          1,
+          1
+        ],
+        "order": [
+          "v0"
+        ],
+        "size_f": 2,
+        "size_chi": 3,
+        "ratio": 1.5
+      },
+      "max_diff": 1,
+      "max_diff_argmax": {
+        "n": 1,
+        "table": [
+          1,
+          1
+        ],
+        "order": [
+          "v0"
+        ],
+        "size_f": 2,
+        "size_chi": 3,
+        "diff": 1
+      },
+      "wall_seconds": 0.00021910667419433594
+    },
+    {
+      "n": 2,
+      "n_functions": 6,
+      "n_orders": 2,
+      "n_checked": 12,
+      "max_ratio": 2.0,
+      "max_ratio_argmax": {
+        "n": 2,
+        "table": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "order": [
+          "v0",
+          "v1"
+        ],
+        "size_f": 2,
+        "size_chi": 4,
+        "ratio": 2.0
+      },
+      "max_diff": 2,
+      "max_diff_argmax": {
+        "n": 2,
+        "table": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "order": [
+          "v0",
+          "v1"
+        ],
+        "size_f": 2,
+        "size_chi": 4,
+        "diff": 2
+      },
+      "wall_seconds": 0.00038886070251464844
+    },
+    {
+      "n": 3,
+      "n_functions": 20,
+      "n_orders": 6,
+      "n_checked": 120,
+      "max_ratio": 2.5,
+      "max_ratio_argmax": {
+        "n": 3,
+        "table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "order": [
+          "v0",
+          "v1",
+          "v2"
+        ],
+        "size_f": 2,
+        "size_chi": 5,
+        "ratio": 2.5
+      },
+      "max_diff": 3,
+      "max_diff_argmax": {
+        "n": 3,
+        "table": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "order": [
+          "v0",
+          "v2",
+          "v1"
+        ],
+        "size_f": 4,
+        "size_chi": 7,
+        "diff": 3
+      },
+      "wall_seconds": 0.008357048034667969
+    },
+    {
+      "n": 4,
+      "n_functions": 168,
+      "n_orders": 24,
+      "n_checked": 4032,
+      "max_ratio": 3.0,
+      "max_ratio_argmax": {
+        "n": 4,
+        "table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "order": [
+          "v0",
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "size_f": 2,
+        "size_chi": 6,
+        "ratio": 3.0
+      },
+      "max_diff": 5,
+      "max_diff_argmax": {
+        "n": 4,
+        "table": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "order": [
+          "v0",
+          "v2",
+          "v3",
+          "v1"
+        ],
+        "size_f": 4,
+        "size_chi": 9,
+        "diff": 5
+      },
+      "wall_seconds": 0.652775764465332
+    },
+    {
+      "n": 5,
+      "n_functions": 7581,
+      "n_orders": 120,
+      "n_checked": 909720,
+      "max_ratio": 3.5,
+      "max_ratio_argmax": {
+        "n": 5,
+        "table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "order": [
+          "v0",
+          "v1",
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "size_f": 2,
+        "size_chi": 7,
+        "ratio": 3.5
+      },
+      "max_diff": 7,
+      "max_diff_argmax": {
+        "n": 5,
+        "table": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "order": [
+          "v0",
+          "v3",
+          "v4",
+          "v2",
+          "v1"
+        ],
+        "size_f": 6,
+        "size_chi": 13,
+        "diff": 7
+      },
+      "wall_seconds": 347.1604769229889
+    }
+  ]
+}
