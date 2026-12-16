@@ -13,3 +13,11 @@ type: project
 - Razgon (arXiv:2103.09115) が単調 2-CNF の OBDD サイズを lu-mim width で特徴づけ（メッシュ下界の一般化）
 - 計画: Phase 0 文献 → 1 実験 → 2 証明 → 3 proof-critic レビュー → 4 Lean（任意）→ 5 執筆（docs/plan.md）
 - モデル方針: メイン Opus(high/xhigh)、文献・実験 Sonnet、ログ集計 Haiku、反証レビュー・Lean は Opus
+
+## 2026-12-16 セッション1の結果（段階0・段階1準備）
+- 文献: Q を解いた先行研究は見つからず（Hayase–Imai 被引用4件、Coudert SODA'95/ED&TC'97 被引用 49/40 件を全件スクリーニング）。Nikolskaia 2001 (TCS 255) は本文未確認
+- Nakamura ら Thm 11 の族は、Max なら下方閉包、Min なら上方閉包を取ると入力側も全順序で指数（PERM 経由）→ 単調反例にならない（調査担当は閉包と演算の対応を取り違えていた。notes.md に訂正あり）
+- **候補反例 G_m (slice)**: 単調スライス＋重み付き和インデックス。π0 で OBDD(f)=O(m³)、χPI は全順序で 2^{m/3−O(log m)}（m≥16）→ Q-best/Q-same とも否定。proof-critic 判定 accept with fixes、修正適用済み（再レビュー未実施）。`proofs/slice-weighted-sum.md`
+- 未解決のまま: 出力サイズ依存の時間（PRIME-POSITIVE）、指数の定数改善、Lean 形式化（段階4）
+- 実験基盤: `experiments/`（uv の Python 3.13 venv、dd==0.6.0 autoref。dd は complemented edge を使うので素朴なノード数カウントは過少になる点に注意）
+- push は未実施（ユーザー確認待ち）
