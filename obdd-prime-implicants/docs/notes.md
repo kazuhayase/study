@@ -2,3 +2,107 @@
 
 ## 2026-12-16
 - Project set up. See docs/background.md for the verified state of knowledge.
+
+## 2026-12-16 — Phase 0A: citation search (literature-scout)
+
+Verdict: **Q remains open** — no paper found (citing Hayase–Imai 1998, citing Coudert SODA'95/
+ED&TC'97, or surfaced by targeted search) proves or disproves OBDD(χ(PI(f))) ≤ poly(n,OBDD(f))
+for monotone f, in either Q-same or Q-best regime. Details and full citation list in
+`docs/lit-citations.md`.
+
+Key findings:
+- Hayase–Imai (TCS 1998) has only 4 known citations (Semantic Scholar), mostly applied
+  fault-tree/reliability papers (Rauzy 2001, Puhr-Westerheide 2004) or unverified (Nikolskaia 2001
+  "Size of OBDD representation of 2-level redundancies functions" — title-only, not read; worth
+  a follow-up). None resolve Q.
+- Nakamura, Nishino, Denzumi, "Single Family Algebra Operation on BDDs and ZDDs Leads to
+  Exponential Blow-Up" (arXiv:2403.05074, ISAAC 2024, LIPIcs 322:52), **Theorem 11 verified in
+  text**: all-orders exponential blow-up (Z(ℱ_m)=O(m⁴) vs Z(Min/Max ℱ_m)=Ω(2^m/poly(m))) for the
+  abstract Min/Max set-family operator — but **ℱ_m is confirmed NOT upward- or downward-closed**
+  (verified by reading the construction), so it does not apply to monotone f / Q directly. Paper
+  cites Coudert for terminology only, does not cite Hayase–Imai, draws no monotone-function
+  connection. Confirms (now as verified fact, not just background.md's "unverified quick
+  analysis") that a monotonized version of this gadget is still an open task for this project,
+  not something already done in the literature.
+- Coudert SODA'95 / ED&TC'97 "cited by" lists could NOT be obtained this pass (no working
+  Semantic Scholar/OpenAlex paper ID found in time; one OpenAlex ID guess was wrong/unrelated) —
+  **gap, needs a follow-up pass** with DBLP or a working Scholar/OpenAlex lookup.
+- Knowledge Compilation Map (Darwiche–Marquis 2002) PI-transformation table: **not verified** —
+  PDF fetch failed to yield readable table content from two mirrors. Gap for follow-up.
+- Wegener's BDD book / Bollig–Sieling–Wegener monotone-BDD papers: **not located/read this
+  pass** — gap for follow-up.
+- Checked and ruled out as irrelevant (verified): "The Compilability Thresholds of 2-CNF to OBDD"
+  (arXiv:2603.15463, no PI/Min/monotone discussion, no Coudert/Hayase citation); "Implicit
+  Computation of Filtered Prime Implicants" (arXiv:2608.05943, algorithmic PI-computation paper,
+  extends Coudert–Madre, not a size-bound result, no Hayase–Imai citation).
+- No "monotone slice" + weighted-sum/hidden-weighted-bit construction found anywhere in this
+  search.
+
+## 2026-12-16 — Phase 0B: Nakamura–Nishino–Denzumi Thm 11 (literature-scout)
+
+Full paper read (PDF text-extracted, not just abstract). Citation: K. Nakamura, M. Nishino,
+S. Denzumi, "Single Family Algebra Operation on BDDs and ZDDs Leads To Exponential Blow-Up",
+arXiv:2403.05074v2, 2024. Details, definitions, and full derivations in `docs/lit-nakamura2024.md`.
+
+- **Theorem 11** (verified, p.11–12, ground set `{w}∪X∪Y`, `|X|=2m`, `|Y|=m²`, fixed order
+  `w,x_1..x_{2m},y_1..y_{m²}`, upgraded to all-orders in §3.3 via Lemma 14): two *different*
+  non-monotone families `F_m^{(max)}`, `F_m^{(min)}` with `Z(F_m)=O(m^4)` but
+  `Z(F_m^↑)` resp. `Z(F_m^↓) = Ω(2^m/poly(m))` for every order. (Paper's `↑`/`↓` = max/min-*of-F*
+  operators, i.e. exactly our Min/PI operator — not up/down-closure.)
+- **Confirmed `F_m` is neither up- nor down-closed** (background.md's expectation), so Thm 11 is
+  not directly an instance of question (Q).
+- **New general lemma (proved by us, reusable)**: for ANY family `F`, `Min(F) = Min(↑F)` (↑F =
+  upward closure). Clean 1-paragraph proof in lit-nakamura2024.md §5.1. Means monotonizing the
+  input never changes what Min computes as a *set* — only `Z(↑F)` size matters for (Q).
+- **§5.2 (derived, not in paper): `↑F_m^{(max)} = {S : |S∩Y|≥m}` exactly** — a trivial
+  threshold/symmetric function on the `Y`-block with `w,X` as don't-cares, `Z = O(m^4)` **for
+  every order** (symmetric functions are poly-size BDD for every order — standard folklore
+  argument, not needing a citation). So monotonizing `F_m^{(max)}` does NOT blow up, and
+  `Min(F_m^{(max)}) = Min(↑F_m^{(max)}) = C_m` (poly, `Z(C_m)=O(m^3)` per paper). **No exponential
+  gap survives for this construction** — this formally refutes background.md's "unverified quick
+  analysis" (which guessed a different, exponential, non-permutation-matrix upward closure; the
+  real one is this trivial threshold function, and it's small). Dead end, now proven not just
+  suspected.
+- **§5.4 (our work, inconclusive): `↑F_m^{(min)}` is NOT a simple threshold** — its defining
+  condition (`S∩Y` contains an m-subset violating a row/col-k "exactly one" constraint) is
+  structurally close to what makes `P_m` itself hard. Brute-forced exact OBDD size (natural
+  order, small Python script in scratchpad, not committed) for m=2 (max width 9, total 38 nodes)
+  and m=3 (max width 78, total 388 nodes) — growth far too fast for low-degree poly in m,
+  suggestive (NOT proof — only 2 data points, 1 order, per project rules on small-n evidence) of
+  exponential blow-up surviving monotonization here too. **Flagged as the single most promising
+  open thread from this paper**: if `Z(↑F_m^{(min)})` is ever shown polynomial for every order,
+  then since `Min(↑F_m^{(min)}) = Min(F_m^{(min)}) = Ω(2^m/poly(m))` (all orders, by Thm 11 +
+  Lemma 14 + our general lemma), that is immediately a genuine counterexample to (Q). If it's
+  shown exponential instead, this avenue closes.
+- **Reusable technique (§6)**: Lemma 8 (ZDD-difference submultiplicativity: `F⊇G`, `Z(F)` small,
+  `Z(G)` large ⟹ `Z(F\G)` large) and Lemma 14/Def. 13 (conditioning transports an all-orders
+  lower bound on a restriction to an all-orders lower bound on the original family, since
+  conditioning never increases ZDD size, for any order) — both generic, could streamline our own
+  future exponential-lower-bound arguments on monotone constructions.
+- Hard primitives used: hidden weighted bit function `H_m` (all-orders `Ω(2^{m/5})` BDD, cited to
+  Bollig 2014 / Yoshinaka et al. IPL) and permutation function `P_m` (all-orders `Ω(m·2^m)` BDD,
+  cited to Knuth TAOCP 4A Theorem K) — both classical "hard for every order" witnesses, in
+  principle reusable building blocks.
+
+## 2026-12-16 — Main session: correction to Phase 0B §5.2 (pairing of closure and operator)
+
+Status: main-session argument, not yet independently reviewed.
+
+- Phase 0B §5.2 shows ↑F_m^(max) = {S : |S∩Y| ≥ m} (poly). That is correct but **irrelevant**:
+  F_m^(max) is the family for the *Max* operator. For Max the meaningful monotonization is the
+  **downward** closure (Max(F) = Max(↓F); complementing all variables maps down-closed/Max to
+  up-closed/Min = our Q, OBDD size preserved for the same order). So "no gap survives" in §5.2 is
+  not a conclusion about Q.
+- ↓F_m^(max) restricted to w=1, X=∅ is {A ⊆ Y : A ⊆ T for some k, T ∈ T_{m,k} = C_m \ Q_{m,k}}
+  = [|A| ≤ m−1] ∨ [|A| = m ∧ A ∉ P_m] (m ≥ 2: every A with |A| < m extends to an m-set violating
+  some line constraint; Q_{m,k} definition: paper p.~6, "exactly one element in row k / column k−m").
+  OBDD(P_m) ≤ OBDD(this)·OBDD([|A| = m]) by apply, so it is exponential for **every** order
+  (P_m: all-orders lower bound, Nakamura et al. Thm 6 / Knuth). Hence ↓F_m^(max) blows up too.
+- ↑F_m^(min) restricted to w=0, X all present is [|A| ≥ m] ∧ [A ∉ P_m] (any A with |A| ≥ m+1
+  contains a non-permutation m-subset). Same apply argument ⇒ exponential for every order.
+  This **confirms** the "unverified quick analysis" in background.md (its description of the
+  restriction was right), and turns Phase 0B §5.4's small-m evidence into an argument.
+- Conclusion: neither closure of Nakamura et al.'s Thm 11 families gives a counterexample to Q;
+  the monotone analogue needs a different construction (cf. proofs/slice-weighted-sum.md).
+- Name clash: Nakamura et al. use G_m for their auxiliary family; our candidate family in
+  proofs/slice-weighted-sum.md is also called G_m. Refer to ours as "G_m (slice)" in notes.
