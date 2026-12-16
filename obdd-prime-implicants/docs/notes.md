@@ -122,3 +122,44 @@ Status: main-session argument, not yet independently reviewed.
     lower bound 2^{n−O(√n)}. Our restriction R is a slice variant of it; cite as related.
 - Only the SIZE question is settled by this. Output-sensitive TIME of PRIME-POSITIVE stays open.
 - Small-m data (evidence only): see proof file and results/ from the experimenter.
+
+## 2026-12-16 — Phase 0A follow-up: closing the Coudert-citation gap (literature-scout)
+
+Updated verdict: **Q still remains open** after closing the gaps flagged earlier today. Full
+details appended to `docs/lit-citations.md` (Section 4).
+
+What changed:
+- Got correct Coudert paper IDs via OpenAlex title search (SODA'95 = W2056040613, ED&TC'97 =
+  W4254910020; DBLP API was blocked by Anubis anti-bot on every attempt, Semantic Scholar 429'd
+  repeatedly — OpenAlex was the only API that worked). Fetched and screened the **full** citation
+  lists: 49 citations of SODA'95, 40 of ED&TC'97. No new paper resolves Q. Two on-topic finds:
+  - Denzumi, Nishino, Yasuda, "Generalization of Family Operations on ZDDs" (IEICE Trans. Inf.
+    Syst., 2025, DOI 10.1587/transinf.2025EDP7062) — **read in full** (open-access PDF). An
+    algorithm-template paper for designing new ZDD family-algebra operations (incl.
+    Minimal/Maximal); cites Nakamura et al. 2024 for the exponential-blowup fact but adds no new
+    bound and never discusses monotone functions. Not relevant to Q.
+  - Hayase, Sadakane, Tani, "Output-size sensitiveness of OBDD construction through maximal
+    independent set problem" (COCOON 1995) — this is the project's own author's earlier/companion
+    paper, not independent validation.
+- **Nikolskaia 2001** ("Size of OBDD representation of 2-level redundancies functions", TCS 255,
+  DOI 10.1016/S0304-3975(00)00368-6): **still unverified** — abstract is elided by the publisher
+  everywhere (ScienceDirect 403, Crossref/Semantic Scholar both return null abstract), no OA copy
+  found. Genuine remaining gap; title suggests Coudert-tradition two-level-redundancy OBDD-size
+  work but content is unconfirmed — do not cite any claim about its content.
+- **Darwiche–Marquis Knowledge Compilation Map: now verified in text** (downloaded arXiv:1106.1819
+  as a real PDF, extracted with pdftotext). Table 13 (their succinctness table): row OBDD, column
+  IP (= prime implicants in their notation) is "6≤" — OBDD→prime-implicants is **not** polynomial
+  in general, justified via Wegener 1987 Theorem 6.2 (p. 436), an n-vertex-digraph/k-clique
+  construction. Confirmed by a full-text search for "monoton*" that **the KC map does not address
+  the monotone-restricted case at all** — this result is about general (non-monotone) functions
+  only, so it has no direct bearing on Q.
+- D.R. Morrison, E.C. Sewell, S.H. Jacobson, "Characteristics of the maximal independent set ZDD"
+  (J. Comb. Optim. 2014) surfaced as topically adjacent (direct top-down construction + Fibonacci
+  width bound for the MIS-ZDD of a graph) but full text is paywalled and inaccessible; not
+  verified, and even at face value it does not compare input-family ZDD size to output ZDD size,
+  so unlikely to bear on Q regardless.
+
+Bottom line: the Coudert-citation gap is now closed (both full lists screened), and the KC-map gap
+is closed (verified general-case "no", confirmed silent on monotone case). The only remaining gaps
+are Nikolskaia 2001 (paywalled, unverifiable this pass) and Wegener/Bollig's book treatment (not
+pursued, out of scope for this follow-up). No literature result resolves Q.
