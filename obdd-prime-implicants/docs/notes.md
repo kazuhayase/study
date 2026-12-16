@@ -106,3 +106,19 @@ Status: main-session argument, not yet independently reviewed.
   the monotone analogue needs a different construction (cf. proofs/slice-weighted-sum.md).
 - Name clash: Nakamura et al. use G_m for their auxiliary family; our candidate family in
   proofs/slice-weighted-sum.md is also called G_m. Refer to ours as "G_m (slice)" in notes.
+
+## 2026-12-16 — Main session: candidate counterexample G_m (slice) reviewed
+
+- proofs/slice-weighted-sum.md: monotone G_m (slice) on n = m + O(log m) variables,
+  OBDD_{π0}(G_m) = O(m³) for π0 = (a, y), but OBDD_σ(χPI(G_m)) ≥ C(⌊m/3⌋, ⌊m/6⌋) = 2^{m/3−O(log m)}
+  for EVERY order σ (m ≥ 16) ⇒ Q-best and Q-same both answered "no" (exponential gap in n).
+- proof-critic (fresh context): accept with fixes, no mathematical error found
+  (proofs/reviews/slice-weighted-sum-2026-12-16.md). Fixes applied same day; not re-reviewed.
+- Literature used:
+  - Dias da Silva & Hamidoune, Bull. London Math. Soc. 26(2) (1994) 140–146 — restricted h-fold
+    sumset in Z_p has size ≥ min(p, h|X| − h² + 1) (p prime, X ≠ ∅, h ≥ 1). Used in Lemma 3.
+    Independent proof: Alon–Nathanson–Ruzsa, J. Number Theory 56 (1996) 404–417.
+  - Savický & Žák, Theoret. Comput. Sci. 238 (2000) 347–362 — weighted-sum function, read-once BP
+    lower bound 2^{n−O(√n)}. Our restriction R is a slice variant of it; cite as related.
+- Only the SIZE question is settled by this. Output-sensitive TIME of PRIME-POSITIVE stays open.
+- Small-m data (evidence only): see proof file and results/ from the experimenter.
