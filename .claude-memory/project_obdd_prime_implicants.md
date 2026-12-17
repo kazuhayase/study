@@ -22,3 +22,4 @@ type: project
 - 実験基盤: `experiments/`（uv の Python 3.13 venv、dd==0.6.0 autoref。dd は complemented edge を使うので素朴なノード数カウントは過少になる点に注意）
 - push は未実施（ユーザー確認待ち）
 - 2026-12-17: 文献APIは OpenAlex / Semantic Scholar を使い、Unpaywall は使わない（メール送信不可のため。CLAUDE.md に記載）。ユーザーは G_m と説明可能AI（単調分類器の PI 説明）の関連に関心あり → docs/plan.md に次の方向として記録。Q 定式化の確認と push の可否はまだ回答待ち
+- **次回セッション冒頭でやること（ユーザー依頼 2026-12-17）**: (1) Q 定式化の確認事項をもう一度説明する — 上界を poly(OBDD(f)) でなく poly(n, OBDD(f)) とする理由（f=x₁ は OBDD サイズ 3 だが χ(PI) = x₁∧¬x₂∧…∧¬x_n はサイズ n+2。ZDD なら不要）、Q-same/Q-best の含意関係（Q-same yes ⇒ Q-best yes、Q-best no ⇒ Q-same no）。(2) 未 push コミットの push 可否を聞く。(3) API キー（`OPENALEX_API_KEY`、`SEMANTIC_SCHOLAR_API_KEY`、~/.zshrc に設定予定）が環境変数にあるか確認

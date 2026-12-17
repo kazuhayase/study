@@ -60,6 +60,8 @@ Rules:
 - Find open-access full text via **OpenAlex** (`best_oa_location` / `open_access.oa_url`) or
   **Semantic Scholar** (`openAccessPdf` field). Do **not** use Unpaywall: it requires a real email
   address, and the user's email must not be sent to third-party APIs.
+- OpenAlex requires an API key since 2026-02-13 (free, $1/day of usage): pass `$OPENALEX_API_KEY` as
+  the `api_key` query parameter. Never echo or commit the key.
 - Semantic Scholar: if `$SEMANTIC_SCHOLAR_API_KEY` is set, send it as the `x-api-key` header
   (avoids 429 rate limits); otherwise back off and retry sparingly.
 - DBLP's web API may be blocked by an anti-bot challenge; fall back to OpenAlex title search.
