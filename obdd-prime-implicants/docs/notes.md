@@ -207,3 +207,23 @@ Verdict: **nothing found** — no prior art for G_m or for the monotone-Min blow
 - Nikolskaia 2001: verified (user's PDF): OBDD size of one monotone "2-level redundancy" function; no PI/Min/ZDD. Not prior art.
 - Remaining gaps (paywalled, not verified): Rauzy 1993 & 2001, Rauzy–Dutuit 1997, Toda SEA 2013, Wegener book, Knuth 7.1.4 ex. 236–237,
   Hayase–Imai abstract wording, Huang et al. 2021. Absence of evidence only; list with DOIs in `docs/lit-novelty.md` section 8.
+
+## 2026-12-18 — Toda's MIN step (verified, Japanese version) and Hayase–Imai recollection
+
+- T. Toda, S. Minato, "Dualizing large-scale hypergraphs with binary decision diagrams and its
+  applications", JSAI 2013 (open PDF, ai-gakkai.or.jp/jsai2013/webprogram/2013/pdf/771.pdf), read in
+  text; same algorithm as Toda SEA 2013 (that chapter itself still not read). Algorithm 2 (MIN): given
+  a BDD q whose set family S(q) is upward-closed, compute the ZDD of its minimal sets via Knuth TAOCP 4A
+  p. 256 recursion (137) (= prime implicants of the monotone f_q). **Theorem 2: time
+  O(|q| · L(q)²), L(q) := max{|MIN(q')| : q' sub-BDD of q}** — an output-sensitive upper bound only;
+  no lower bound, no claim that L(q) is polynomial in |q|. Consequence of G_m: L(q) ≥ |MIN(q)| can be
+  2^{Ω(m)} while |q| = O(m³) under some order, and for every order the MIN output itself is
+  exponential — so this step is not polynomial in |q| in the worst case. Not prior art; a direct
+  application/corollary to mention in the write-up.
+- Knuth TAOCP 4A p. 256, (137): the ZDD recursion for all prime implicants of a monotone function
+  (via Toda–Minato's citation). Whether Knuth states a size bound/exercise there: **not verified**.
+- Hayase–Imai TOCS 1998 "not output-size-sensitive" remark: the author (user) recalls it meant the
+  pipeline "build OBDD(f) first, then OBDD(PI(f))" cannot be output-size-sensitive because OBDD(f) can
+  be exponentially larger than OBDD(PI(f)) (the paper's own direction). Author's recollection, not
+  re-read; it is a statement about the opposite direction / that pipeline, not a size result of the
+  G_m kind. No overlap.

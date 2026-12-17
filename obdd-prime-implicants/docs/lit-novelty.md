@@ -99,3 +99,10 @@ and APIs are incomplete for pre-2000 papers and for Japanese-language/RIMS items
    worst case ("cannot be output-size-sensitive") to cite accurately.
 5. Wegener 2000 SIAM book — index entries "prime implicant", "monotone", "slice"; Knuth TAOCP 4A §7.1.4 ex. 236–237 and any exercise on Min of monotone families.
 6. Optional: Rauzy–Dutuit 1997 (Aralia, RESS?) and Yang–Rauzy 2019 (MDPI PDF blocked to scripts; open in a browser).
+
+## 9. Addendum 2026-12-18
+- Toda–Minato JSAI 2013 (open Japanese version of Toda SEA 2013's algorithm) **verified in text**: MIN on an
+  upward-closed BDD runs in O(|q|·L(q)²), L(q) = max output ZDD size over sub-BDDs (Thm 2); no lower bound.
+  G_m shows L(q) can be exponential in |q|. Not prior art. SEA 2013 chapter itself still not read.
+- Hayase–Imai wording: per the author's recollection, the remark concerns the "OBDD(f) first" pipeline (opposite
+  direction). See notes.md 2026-12-18.
