@@ -66,6 +66,8 @@ Rules:
   (avoids 429 rate limits). With or without a key: at most 1 request/second, and on 429/5xx use
   exponential backoff (e.g. 1, 2, 4, 8 s … give up after ~5 tries) — the key was granted on that
   condition. Unused keys expire after ~60 days of inactivity.
+- The 1 req/s limit is **cumulative across all endpoints** for the key. Only **one agent at a time**
+  may call Semantic Scholar: never run several `literature-scout` instances against it in parallel.
 - DBLP's web API may be blocked by an anti-bot challenge; fall back to OpenAlex title search.
 - If a paper's full text is unreachable (e.g. ScienceDirect 403), record it as "not verified" and
   ask the user; they can fetch it in their browser.
