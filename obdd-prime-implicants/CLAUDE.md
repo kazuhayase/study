@@ -63,7 +63,9 @@ Rules:
 - OpenAlex requires an API key since 2026-02-13 (free, $1/day of usage): pass `$OPENALEX_API_KEY` as
   the `api_key` query parameter. Never echo or commit the key.
 - Semantic Scholar: if `$SEMANTIC_SCHOLAR_API_KEY` is set, send it as the `x-api-key` header
-  (avoids 429 rate limits); otherwise back off and retry sparingly.
+  (avoids 429 rate limits). With or without a key: at most 1 request/second, and on 429/5xx use
+  exponential backoff (e.g. 1, 2, 4, 8 s … give up after ~5 tries) — the key was granted on that
+  condition. Unused keys expire after ~60 days of inactivity.
 - DBLP's web API may be blocked by an anti-bot challenge; fall back to OpenAlex title search.
 - If a paper's full text is unreachable (e.g. ScienceDirect 403), record it as "not verified" and
   ask the user; they can fetch it in their browser.
