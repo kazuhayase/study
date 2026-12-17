@@ -178,3 +178,15 @@ pursued, out of scope for this follow-up). No literature result resolves Q.
   size_χPI = 32 … 678068; subfunctions of χPI at the a|y cut = 8, 11, 19, 24, 48, 69, 139, 223,
   477, 807, … 167985 (m = 20), above the predicted C(m,k+1)/p. These cut counts agree with two
   independent scratch implementations (main session, proof-critic).
+
+## 2026-12-17 — Formulation confirmed by the user
+
+- Bounds are stated as poly(n, OBDD(f)), not poly(OBDD(f)): f = x1 has OBDD size 3 but
+  χ(PI(f)) = x1 ∧ ¬x2 ∧ … ∧ ¬xn has size n+2 (trivial blow-up). Unnecessary for ZDDs; BDD/ZDD
+  differ by O(n), so with n in the bound the answer is representation-robust.
+- (Q-same) ∀π: OBDD_π(χPI(f)) ≤ poly(n, OBDD_π(f)).
+  (Q-best) min_π OBDD_π(χPI(f)) ≤ poly(n, min_π OBDD_π(f)).
+  Q-same yes ⇒ Q-best yes (use an optimal order π* for f); contrapositive: Q-best no ⇒ Q-same no.
+  The converses do not hold in general.
+- G_m: n = poly(m), so adding n to the bound does not affect the claimed refutation.
+- Second-round proof-critic review of proofs/slice-weighted-sum.md started (fresh context).
