@@ -85,9 +85,10 @@ development).
   but is NOT independent proof of anything beyond k=7: it is evidence, not
   proof, about these specific small k.
 
-- `family_gm.py` -- candidate family G_m supplied by the main session.
-  **UNVERIFIED**: not proven monotone or correct beyond the brute-force
-  checks this script performs (monotonicity checked by truth table for
+- `family_gm.py` -- family G_m supplied by the main session. Monotonicity
+  and the size bounds are proved in `proofs/slice-weighted-sum.md`
+  (reviewed, round 2, 2026-12-17); this script's output is data only
+  (small-m evidence, not proof). Checks this script performs (monotonicity checked by truth table for
   m=3..8; the direct BDD construction is cross-checked against an
   independent truth-table predicate for every m with n <= 16). Builds f =
   G_m DIRECTLY as a BDD via an automaton-to-BDD compiler (state space
@@ -119,3 +120,9 @@ development).
 - Small-n / small-m data here is EVIDENCE, not PROOF, of any asymptotic
   (polynomial / exponential) statement. No script in this directory draws
   such a conclusion; that is left to the main session / `proofs/`.
+
+- `gm_params.py`, `check_gm_lemma3_arith.py`, `check_gm_lemma3_exhaustive.py`
+  -- written by proof-critic during the round-2 review (2026-12-17).
+  `check_gm_lemma3_arith.py` verifies the Dias da Silva–Hamidoune hypotheses
+  of Lemma 3 for 16 <= m <= 30000 (arithmetic, exact). The exhaustive script
+  checks #distinct R_alpha == C(s,w) over all A for m = 12..18 (slow; evidence only).

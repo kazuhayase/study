@@ -1,5 +1,5 @@
 # script=experiments/family_gm.py
-# UNVERIFIED candidate family: G_m is NOT proven monotone or correct in general. Monotonicity brute-force checked only for m=3..8. Treat all rows as data, not evidence toward any proof.
+# Family G_m: data only (small-m evidence, not proof); monotonicity and size bounds are proved in proofs/slice-weighted-sum.md (reviewed 2026-12-17).
 # parameters=min_m=3,max_m=20,full_order_sweep_max_m=16,cross_check_max_n=16,seed=2026
 # git_commit=e2ddb701abef2f1ec6bf38bc66bd0a6997be0ae6
 # timestamp=2026-12-16T13:32:56+0900

@@ -189,4 +189,10 @@ pursued, out of scope for this follow-up). No literature result resolves Q.
   Q-same yes ⇒ Q-best yes (use an optimal order π* for f); contrapositive: Q-best no ⇒ Q-same no.
   The converses do not hold in general.
 - G_m: n = poly(m), so adding n to the bound does not affect the claimed refutation.
-- Second-round proof-critic review of proofs/slice-weighted-sum.md started (fresh context).
+- Second-round proof-critic review of proofs/slice-weighted-sum.md (fresh context): **accept with
+  fixes (minor / presentation only), no mathematical error** (proofs/reviews/slice-weighted-sum-2026-12-17.md).
+  Fixes applied: direct ZDD versions of Lemmas 2–3 (no conversion-factor citation needed), explicit
+  table for 16 ≤ m ≤ 28, t ≥ 2 justified, Berkowitz slice citation, stale UNVERIFIED banners removed.
+  Reviewer evidence (not proof): Lemma 3 distinctness holds function-level for m = 12..15 too, so
+  m ≥ 16 is an artifact of the DdS–H condition. Status → reviewed (round 2). Novelty still unconfirmed
+  (Rauzy 1993, Nikolskaia 2001 unchecked; folklore possible).

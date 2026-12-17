@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-"""family_gm.py -- candidate family G_m (UNVERIFIED candidate construction
-from the main session; not yet proven monotone or correct in general --
-only checked by brute force for small m, see below. Treat ALL results
-from this script as DATA ONLY, not as evidence toward any proof.)
+"""family_gm.py -- family G_m from the main session. Monotonicity and the
+size bounds are proved in proofs/slice-weighted-sum.md (reviewed, round 2,
+2026-12-17). Results from this script are DATA ONLY (small-m evidence,
+never proof of an asymptotic statement); brute-force checks for small m below.)
 
 Parameters, for integer m >= 3:
   k = floor(m/2)
@@ -351,9 +351,9 @@ def main():
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
 
     print("=" * 70)
-    print("UNVERIFIED CANDIDATE FAMILY G_m -- all results below are DATA "
-          "ONLY, not yet proven monotone or correct beyond the brute-force "
-          "checks performed here.")
+    print("FAMILY G_m -- all results below are DATA ONLY (small-m "
+          "evidence); correctness is proved in "
+          "proofs/slice-weighted-sum.md.")
     print("=" * 70)
 
     mono_results = check_monotone_small_m(3, 8)
@@ -440,9 +440,9 @@ def main():
 
     with open(out_path, "w") as fh:
         fh.write("# script=experiments/family_gm.py\n")
-        fh.write("# UNVERIFIED candidate family: G_m is NOT proven monotone or "
-                 "correct in general. Monotonicity brute-force checked only for "
-                 "m=3..8. Treat all rows as data, not evidence toward any proof.\n")
+        fh.write("# Family G_m: data only (small-m evidence, not proof); "
+                 "monotonicity and size bounds are proved in "
+                 "proofs/slice-weighted-sum.md (reviewed 2026-12-17).\n")
         fh.write(f"# parameters=min_m={args.min_m},max_m={args.max_m},"
                  f"full_order_sweep_max_m={args.full_order_sweep_max_m},"
                  f"cross_check_max_n={args.cross_check_max_n},seed={args.seed}\n")
