@@ -23,5 +23,5 @@ type: project
 - push は未実施（ユーザー確認待ち）
 - 2026-12-17: 文献APIは OpenAlex / Semantic Scholar を使い、Unpaywall は使わない（メール送信不可のため。CLAUDE.md に記載）。ユーザーは G_m と説明可能AI（単調分類器の PI 説明）の関連に関心あり → docs/plan.md に次の方向として記録。Q 定式化の確認と push の可否はまだ回答待ち
 - 2026-12-17 セッション2: ユーザーが定式化を確定（上界は poly(n, OBDD(f))、Q-same/Q-best の含意関係込み）。push 許可→全コミット push 済み。proof-critic 第2ラウンド（fresh context）の判定は **accept with fixes（軽微・体裁のみ、数学的誤りなし）**。修正を適用し、ステータスを **reviewed (round 2)** にした（ZDD 版 Lemma 2–3 を直接証明、16≤m≤28 の表、検査スクリプトを experiments/ に追加）。新規性は未確定（Rauzy 1993 / Nikolskaia 2001 は有料で未確認、folklore の可能性あり）
-- API キー: OPENALEX_API_KEY は有効。SEMANTIC_SCHOLAR_API_KEY は ~/.zshrc で行がコメントアウトされたまま（2026-12-17 時点）
+- API キー: OPENALEX_API_KEY・SEMANTIC_SCHOLAR_API_KEY とも有効（2026-12-17 確認。Bash ツールはコマンドごとに ~/.zshrc を読むので再起動不要だった）。S2 の 1 req/s はキー全体の合計 → 同時に叩くエージェントは1つだけ（CLAUDE.md に記載）
 - 次の候補: 新規性確認（Nikolskaia 2001 などはユーザーがブラウザで取得）、出力サイズ依存の時間（PRIME-POSITIVE）、指数定数の改善、XAI 方向、Lean 形式化（段階4）、執筆（段階5）
