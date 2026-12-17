@@ -196,3 +196,14 @@ pursued, out of scope for this follow-up). No literature result resolves Q.
   Reviewer evidence (not proof): Lemma 3 distinctness holds function-level for m = 12..15 too, so
   m ≥ 16 is an artifact of the DdS–H condition. Status → reviewed (round 2). Novelty still unconfirmed
   (Rauzy 1993, Nikolskaia 2001 unchecked; folklore possible).
+
+## 2026-12-17 — Novelty check (literature-scout)
+
+Verdict: **nothing found** — no prior art for G_m or for the monotone-Min blow-up (details: `docs/lit-novelty.md`).
+- Nakamura–Nishino–Denzumi: arXiv has only v1/v2; no citing paper found (S2: 0, OpenAlex: 0); closest related is Emoto–Iwamasa–Minato
+  (TCS 2026, arXiv:2404.14670) Thm 3.5: for matroids ZDD(bases) = ZDD(independent sets) — a contrast case, not prior art (verified in text).
+- XAI/KC (Shih et al. 2018, Darwiche–Hirth, de Colnet–Marquis 2022, Marques-Silva 2021, Audemard 2021): verified by text scan; none gives a
+  DD-size bound for the PI/sufficient-reason family (only counts / enumeration time).
+- Nikolskaia 2001: verified (user's PDF): OBDD size of one monotone "2-level redundancy" function; no PI/Min/ZDD. Not prior art.
+- Remaining gaps (paywalled, not verified): Rauzy 1993 & 2001, Rauzy–Dutuit 1997, Toda SEA 2013, Wegener book, Knuth 7.1.4 ex. 236–237,
+  Hayase–Imai abstract wording, Huang et al. 2021. Absence of evidence only; list with DOIs in `docs/lit-novelty.md` section 8.
