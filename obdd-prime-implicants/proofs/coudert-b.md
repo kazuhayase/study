@@ -1,8 +1,8 @@
 # Answer to Coudert's question (b) in its original form
 
-**Status:** §1–§4 (Lemma C, Theorem B, Corollary) **reviewed (2026-12-18)**: proof-critic (fresh context) verdict *accept with
-fixes*, all fixes applied (`proofs/reviews/coudert-b-2026-12-18.md`). **Proposition D (§5) is new and still draft**; it
-needs its own critic pass. Remark 1 uses Proposition D only in its marked second sentence.
+**Status: reviewed (2026-12-18).** §1–§4 (Lemma C, Theorem B, Corollary): proof-critic (fresh context) *accept with fixes*,
+fixes applied (`proofs/reviews/coudert-b-2026-12-18.md`). §5 (Proposition D, proposed by that reviewer): a second fresh
+proof-critic *accept with fixes* (presentation plus one minor gap), fixes applied (`proofs/reviews/coudert-b-propD-2026-12-18.md`).
 
 ## 1. The question as stated (verified against the source)
 
@@ -71,13 +71,14 @@ random orders τ of all 2n literal-variables.)
 2^{Ω(√n)} **for every order π**, and CS_τ(PI(f_k)) < 4n + 2 **for every order τ of L**.
 
 **(ii) [this project, proofs/slice-weighted-sum.md, status reviewed round 2].** For m ≥ 16, G_m is monotone on
-n = m + O(log m) variables, B_{π0}(G_m) = O(m³) = O(n³) for the explicit order π0, and
-CS_τ(PI(G_m)) ≥ C(⌊m/3⌋, ⌊m/6⌋) = 2^{Ω(n)} **for every order τ of L**.
+n = m + O(log m) variables, B_{π0}(G_m) = O(m³) = O(n³) for the explicit order π0, B_π(G_m) = poly(n) for **every**
+order π (Proposition D, §5), and CS_τ(PI(G_m)) ≥ C(⌊m/3⌋, ⌊m/6⌋) = 2^{Ω(n)} **for every order τ of L**.
 
 **Corollary (answer to (b)).** Neither size is bounded by a polynomial in n and the other size, even restricted to monotone
 functions and even when each diagram uses its own best order:
 - min_π B_π(f) ≤ poly(n, min_τ CS_τ(PI(f))) fails by (i);
-- min_τ CS_τ(PI(f)) ≤ poly(n, min_π B_π(f)) fails by (ii).
+- min_τ CS_τ(PI(f)) ≤ poly(n, min_π B_π(f)) fails by (ii), and even min_τ CS_τ(PI(f)) ≤ poly(n, max_π B_π(f)) fails
+  (Proposition D).
 
 A fortiori both fail under any coupling of the two orders. For definiteness, call an order τ of L and an order π of [n]
 *coupled* if π is the order τ induces on x_1⁺, …, x_n⁺. For monotone f, the coupled statement is the project's Q-same with n
@@ -104,27 +105,46 @@ For F = E(M_k), Z_σ ≤ 2|E| + 2 = 4k(k−1) + 2 < 4n + 2 for every σ. ∎
 
 (Computed by the reviewer, k = 2..8, 50 random orders plus row-major: maxima 8, 20, 38, 62, 92, 128, 170, all ≤ 2|E| + 2.)
 
-## 5. Proposition D (G_m has a polynomial OBDD under every order) — draft, not yet reviewed
+## 5. Proposition D (G_m has a polynomial OBDD under every order) — reviewed
 
-Suggested by the reviewer of §1–§4.
+Proposed by the reviewer of §1–§4; reviewed separately (fresh context).
 
-**Proposition D.** For every order π of the n variables of G_m, B_π(G_m) = O(n · m³ log m) = poly(n).
+**Proposition D.** For every m ≥ 3 and every order π of the n = m + r variables of G_m, B_π(G_m) = O(n · m³ log m) =
+O(n⁴ log n) = poly(n).
 
-*Proof.* G_m depends on a only through min(|a|, k+2) and L(a) mod p, and both are additive over disjoint sets of
-a-variables. The capped weight is determined by the capped partial weight plus the rest. So after any prefix of π, the
-subfunction is determined by three things: the capped partial weight (≤ k+3 values), the partial L mod p (p values), and the
-y-values read so far (≤ 2^r values). By minimality of r, C(r−1, ⌊(r−1)/2⌋) < p, and C(N, ⌊N/2⌋) ≥ 2^N/(N+1) with N = r−1, so
-2^{r−1} < rp and 2^r < 2rp. Each level thus has ≤ (k+3)·p·2rp = O(m³ log m) nodes, and there are n levels. ∎
+*Proof.* From the four cases of the definition, G_m(a, y) = H(c(a), L(a), y) with c(a) := min(|a|, k+2), where H = 0 for
+c < k, H = [y ≥ code(L)] for c = k, H = [|y| ≥ t] for c = k+1, and H = 1 for c = k+2. Only the case c = k uses L. For a
+partition of the a-variables into a read part P and an unread part P′, L(a) = L(a_P) + L(a_{P′}) mod p and
+c(a) = min(c(a_P) + |a_{P′}|, k+2). So after any prefix of π that fixes a_P and y_Q, the subfunction is
+(a_{P′}, y_{Q′}) ↦ H(min(c(a_P) + |a_{P′}|, k+2), L(a_P) + L(a_{P′}) mod p, y_Q ∪ y_{Q′}). It is determined by the triple
+(c(a_P), L(a_P) mod p, y_Q), whatever the interleaving: y's read before some a's are carried along unchanged. The triple takes
+at most (k+3) · p · 2^{q_i} values, where q_i is the number of y-variables among π_1, …, π_{i−1}.
 
-Numerical evidence (reviewer, not proof): over 20 random orders plus the order with all y first, the largest OBDD sizes were
-162, 525, 1296 at m = 6, 8, 10 (π0: 64, 144, 236).
+In the reduced OBDD for π, every node labelled π_i represents a subfunction G_m|_ρ for some assignment ρ to π_1, …, π_{i−1}
+(take a root-to-node path; variables it skips do not affect the subfunction). Distinct nodes represent distinct functions. So
+level i has at most (k+3) · p · 2^{q_i} ≤ (k+3) · p · 2^r nodes.
+
+By minimality of r, C(r−1, ⌊(r−1)/2⌋) < p. Since C(N, ⌊N/2⌋) ≥ 2^N/(N+1) (it is the largest of N+1 coefficients summing to
+2^N), with N = r−1 we get 2^{r−1} < rp, so 2^r < 2rp and r = O(log m). Each level thus has < (k+3) · 2rp² = O(m³ log m)
+nodes. There are n levels, so B_π(G_m) ≤ n · (k+3) · 2rp² + 2 = O(n · m³ log m). As m ≤ n ≤ m + r, this is
+O(n⁴ log n) = poly(n), for every m ≥ 3. ∎
+
+Numerical evidence (not proof; reviewer's scripts `experiments/check_propd_orders.py` (seed 1) and
+`experiments/check_propd_climb.py`, which count per-level nodes from an independent numpy truth table and agree exactly with
+`obddpi.size` wherever both were computed):
+- m = 3..16, 30 or 15 random orders plus 9 structured ones (y first, a reversed, y interleaved, …): every level obeys
+  nodes ≤ min((k+3)·p·2^{q_i}, 2^i), with 0 violations.
+- Worst sizes found: 178, 543, 1382, 2910, 5680, 8375 at m = 6, 8, 10, 12, 14, 16 (π0: 64, 144, 236, 386, 638, 880). An
+  adversarial swap hill-climb reached 181, 631, 1736, 3467 at m = 6, 8, 10, 12. The proven bound is far above (e.g. 839258 at
+  m = 16).
+- The arithmetic 2^r < 2rp was checked for all m = 3..20000 (in fact 2^r < rp there).
 
 ## 6. Remarks
 
-1. In (ii) the CS of PI(f) is exponential for **every** order of L, so no clever, possibly unrelated, CS order helps.
-   Symmetrically, in (i) the BDD is exponential for every order while the CS is small for every order.
-   *If Proposition D holds:* in (ii) the BDD of f is polynomial for every order as well. In ordering terms both separations
-   are then the strongest possible.
+1. In (ii) the BDD of f is polynomial for **every** order (Proposition D), while the CS of PI(f) is exponential for **every**
+   order of L, so no clever, possibly unrelated, CS order helps. Symmetrically, in (i) the BDD is exponential for every order
+   while the CS is small for every order. In ordering terms both separations are the strongest possible (the exponents
+   differ: 2^{Ω(√n)} in (i), 2^{Ω(n)} in (ii)).
 2. By the bound Z_σ(F) ≤ Σ|S| + 2 ≤ n|F| + 2, (ii) forces |PI(G_m)| ≥ (CS − 2)/n = 2^{Ω(n)}. This agrees with the counts in
    results/gm_dual_pi0.csv (evidence only; m ≤ 16 is at or below the proven range m ≥ 16).
 3. Representation robustness: BDDs with complemented edges change B by at most a factor 2. Attributed ∅-edges change CS by at

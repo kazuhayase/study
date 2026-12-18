@@ -267,3 +267,7 @@ Verdict: **nothing found** — no prior art for G_m or for the monotone-Min blow
   §1–§4 → reviewed. Source facts recorded there: Coudert's "left hand side branch is 0" is a slip for the 1-branch (Fig. 3 is
   exactly Minato's ZDD); Hayase 1996 (RIMS 950) Thm 3.3 + Lemmas 3.2–3.4 give 2^{Ω(√n)} for every order (TOCS'98 theorem
   numbering unchecked). New: Proposition D (G_m has poly OBDD under every order, O(n·m³ log m)), draft.
+- Proposition D (G_m has OBDD size O(n·m³ log m) under **every** order) reviewed by a second fresh proof-critic: accept with
+  fixes, applied (proofs/reviews/coudert-b-propD-2026-12-18.md). proofs/coudert-b.md is now fully **reviewed**; Theorem B(ii)
+  upgraded: G_m is poly-size for every order, PI(G_m) exponential for every order — the strongest ordering separation, mirror
+  of Hayase 1996's mesh example. Reviewer's check scripts committed as experiments/check_propd_{orders,climb}.py.
