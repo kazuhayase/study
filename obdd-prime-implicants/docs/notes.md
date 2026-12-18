@@ -227,3 +227,15 @@ Verdict: **nothing found** — no prior art for G_m or for the monotone-Min blow
   be exponentially larger than OBDD(PI(f)) (the paper's own direction). Author's recollection, not
   re-read; it is a statement about the opposite direction / that pipeline, not a size result of the
   G_m kind. No overlap.
+
+## 2026-12-18 — XAI direction organised (main session) — `docs/xai.md`
+
+- Lemma A: for monotone f, sufficient reasons / PI-explanations / AXps of a positive instance x are the minimal true points
+  inside supp(x); for x = 1^n they are all of PI(f); CXps of 1^n are PI(f^d). Shih–Choi–Darwiche's three-valued ODD of
+  explanations restricts node by node to an OBDD of χ(reasons), so lower bounds transfer.
+- Corollaries (draft, not yet proof-critic reviewed): a single decision (x = 1^n) of the O(m³)-node OBDD classifier G_m has
+  a family of sufficient reasons with no subexponential OBDD/ZDD under any order; same for the global family; Shih et al.'s
+  compiler and Toda's MIN step output 2^{Ω(m)} on G_m.
+- Distinguish the complete reason (a Boolean function; for 1^n it equals f, so it is small) from the reason family χ(PI(f)).
+- Evidence (not proof, π0, m ≤ 16, results/gm_dual_pi0.csv): the CXp family of 1^n stays about the size of f (917 vs 880 at
+  m = 16), while the AXp family grows about ×1.9 per step of m → conjecture: G_m separates compact CXps from non-compact AXps.
