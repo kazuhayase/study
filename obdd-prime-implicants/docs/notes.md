@@ -304,3 +304,12 @@ Verdict: **nothing found** — no prior art for G_m or for the monotone-Min blow
   explanation type is compact in general; "incompressible" wording replaced (complete reason stays small).
 - User suggested life-insurance underwriting and claims assessment as further monotone, accountability-driven examples;
   recorded in docs/plan.md with the conditions under which monotonicity holds (orientation of variables, U-shaped factors).
+
+## 2026-12-18 — Literature check: dualization blow-up (see docs/lit-novelty.md §11)
+
+- Verdict: weak variant (poly-ZDD hypergraph H, Tr(H) exponential ZDD for every order, no OBDD clause) is **known**: Nakamura–Nishino–Denzumi,
+  ISAAC 2024 / arXiv:2403.05074, **Theorem 12** (minimal hitting set; F_m = rows+columns of an m x m grid, Z(F_m)=O(m^2), F_m^sharp = permutation matrices,
+  Z = Omega(2^m/m)); every-order statement in their Sec. 3.3. Verified in text. Fixed-order variant a fortiori known.
+- The strong claim (poly OBDD of f_H under every order) was **not found** in the literature; it is equivalent to the G_m result (OBDD(f^d)=OBDD(f), Tr(H)=PI(f^d)),
+  so wording for the paper: credit Thm 12 for the weak blow-up, claim only the poly-OBDD strengthening.
+- Their grid example does not satisfy the OBDD clause (inferred, not computed). Toda SEA 2013/2016, Hayase–Imai 1998, Knuth Ex. 236 not readable: "not verified".

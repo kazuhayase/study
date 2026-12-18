@@ -160,3 +160,71 @@ Web + OpenAlex + Semantic Scholar queries combining "prime implicants" with ZBDD
 only Hayase 1996 (opposite direction), the engineering papers above, a patent remark (US 5434794 snippet, second hand: meta-product size is unrelated
 to the cube count; for sparse networks meta-products can get large) and Nakamura et al. 2024 (non-monotone Min/Max on family ZDDs, already screened;
 it concerns operations on ZDD inputs, not the PI set of a BDD). No explicit claim that (3) is open beyond Hayase 1996, none of a polynomial bound.
+
+## 11. Dualization blow-up (2026-12-18)
+
+Question: is it known that there are hypergraphs H whose ZDD is poly under every order and whose upward closure f_H has poly OBDD
+under every order, yet Tr(H) (minimal transversals = minimal hitting sets) needs 2^{Omega(n)} ZDD size under every order?
+Labels: **verified** = read in text (PDF fetched to a scratch dir, not committed); **abstract-only**; **not verified**.
+
+### Verdict
+- **Weak variant (a) (no poly-OBDD clause), ZDD input small for every order, Tr(H) exponential for every order: KNOWN**
+  = Nakamura–Nishino–Denzumi, Theorem 12 (minimal hitting set part), plus Sec. 3.3 (all orders). **Verified in text.**
+- **Fixed-order variant (b): KNOWN a fortiori** (same theorem; they first prove it for one fixed order, Sec. 3.2).
+- **Strong claim (with poly OBDD of the upward closure for every order): NOT FOUND.** Not covered by their Theorem 12, and I found no
+  other paper. Not a proof of absence (Toda 2013 / Toda 2016 / Hayase–Imai 1998 / Knuth 4A exercises not readable, see below).
+- The strong claim is **equivalent to the project's own result** (not an independent new statement), see 11.3.
+
+### 11.1 Closest prior result, verified in text
+K. Nakamura, M. Nishino, S. Denzumi, "Single Family Algebra Operation on BDDs and ZDDs Leads To Exponential Blow-Up",
+ISAAC 2024, LIPIcs 322, art. 52, DOI 10.4230/LIPIcs.ISAAC.2024.52, arXiv:2403.05074v2. Read the PDF text (pdftotext).
+- **Theorem 12 (first half)**: unary operator "minimal hitting set" (their F^sharp = {S : S meets every F in F, S inclusion-minimal}).
+  There are families F_m over a ground set Y of m^2 elements with Z(F_m) = O(m^2) (even O(m^4) in the statement) and
+  Z(F_m^sharp) = Omega(2^m / poly(m)).
+- Construction (verified): Y = m x m grid, F_m = {S_1,...,S_2m} = the m rows and m columns, as sets. Z(F_m) <= sum |S_i| = O(m^2)
+  for every order (citing [16], ZDD size bounded by total cardinality). Minimal hitting sets of rows+columns = exactly the permutation
+  matrices P_m, so F_m^sharp = P_m, Z(P_m) = Omega(2^m/m) (their Thm 6, from Knuth Thm K).
+- **Order regime** (Sec. 3.3, verified): they state "Minimal hitting set: F_m^sharp = P_m", and Z(P_m) = Omega(2^m/m) for every order, hence
+  every-order lower bound; the input bound Z(F_m) = O(m^2) is order-free. So variant (a) holds for every order (BDD too, their Sec. 3.5, not re-read by me).
+- The same paper's Theorem 11 (maximal/minimal) was already recorded (docs/lit-citations.md 3c). Relation: Thm 11's input family is neither
+  upward- nor downward-closed. Thm 12 sharp = "Min applied to the up-closed family Hit(F)" but the paper does NOT state or bound the size of
+  Hit(F_m) (the OBDD/ZDD of the up-closed hitting-set family), so it says nothing about Q.
+- Their Table 1 lists the Knuth TAOCP 7.1.4 Ex. 203/204/236/243 operations (minimal hitting set is one of them); the paper treats worst-case
+  size of one operation, not any structure of upward-closed input. Conclusion lists no monotone/upward-closed restriction.
+
+### 11.2 Other items checked
+- Denzumi, Nishino, Yasuda, "Generalization of Family Operations on ZDDs", IEICE Trans. Inf. Syst. 2025, DOI 10.1587/transinf.2025EDP7062 (OA J-STAGE PDF):
+  **verified** (keyword scan). Cites Nakamura et al. [11] for the exponential-time lower bounds; gives a template (GenFA) for family algebra incl.
+  K-hitting sets. No new size lower bound, no monotone-input statement.
+- T. Toda, "Hypergraph Transversal Computation with Binary Decision Diagrams", SEA 2013, LNCS 7933:91-102, DOI 10.1007/978-3-642-38527-8_10:
+  Springer PDF returned an HTML gate, **not verified** (S2: CLOSED). Second hand (Gainer-Dewar & Vera-Licona, SIDMA 2017, arXiv:1601.02939, Sec. on Toda,
+  **verified** that passage): complexity bounds are in terms of intermediate BDD/ZDD sizes, "incommensurable" with FK bounds; no output-size lower bound mentioned.
+  Already covered via Toda–Minato JSAI 2013 (Sec. 9).
+- T. Toda, "Dualization of Boolean functions using ternary decision diagrams", Ann. Math. Artif. Intell. 2017 (online 2016), DOI 10.1007/s10472-016-9520-z:
+  closed access, abstract level only (TDD to represent sets of products, DB-TDD tool). **not verified**; nothing on worst-case output size seen.
+- Hayase–Imai, "OBDDs of a monotone function and its prime implicants", Theory Comput. Syst. 31 (1998) 579-591 (DOI 10.1007/s002240000104): closed, **not re-read**.
+  Per Sec. 9 / background.md its direction is the opposite one (large OBDD(f), small PI-set OBDD).
+- Gainer-Dewar & Vera-Licona, "The minimal hitting set generation problem: algorithms and computation", SIAM J. Discrete Math. 31(1) (2017), arXiv:1601.02939:
+  survey/experiments; **verified** keyword scan: no ZDD size lower bound. Not prior art.
+- Emoto, Iwamasa, Minato, "On the sizes of BDDs and ZDDs representing matroids", Theor. Comput. Sci. 2025, DOI 10.1016/j.tcs.2025.115591: **abstract-only**
+  (sizes of BDD/ZDD of matroids, upper bounds via minors/pathwidth). Not about dualization of arbitrary monotone families; could contain a remark on dual matroids: not verified.
+- Moreno-Resa, Saenz-de-Cabezon, "A BDD-Engine for Computations on Monomial Ideals", ISSAC-type 2026, DOI 10.1145/3815436.3815467: abstract only (ACM served HTML).
+  Monotone-function/BDD representation of square-free monomial ideals incl. Alexander dual (= transversal hypergraph); experiments, no lower bound claimed in abstract. **not verified**.
+- Horiyama–Ibaraki, "Translation among CNFs, characteristic models and OBDDs", IPL 2003, DOI 10.1016/S0020-0190(02)00374-5: cites Fredman–Khachiyan; no abstract available. **not verified**, Horn-oriented.
+- Knuth, TAOCP 4A 7.1.4 (Ex. 236 minimal hitting set, Ex. 243 closure): book not available; prefascicle 1b (2008 PS) fetched but searching for "hitting" found nothing (the exercise
+  is not in that draft or is encoded away). Exercise answers **not verified**.
+- Citation graphs: Toda SEA 2013 (Semantic Scholar, 33 citing items) and Fredman–Khachiyan 1996 (1000+ citing, filtered by titles with decision diagram/BDD/ZDD/OBDD/symbolic: 5 items:
+  Moreno-Resa 2026, Scenario Aggregation with BDDs 2017, Toda 2013, Horiyama–Ibaraki 2003, Gonzalez-Guevara 2019): none states a ZDD/OBDD size blow-up for Tr(H).
+  Nakamura 2024 has no citing items in Semantic Scholar yet. Darwiche–Marquis map: no dualization/Tr query (prime implicate statements only, covered Sec. 10).
+
+### 11.3 Relation of the strong claim to Q (our own derivation, **inferred**, no new literature)
+With f_H = OR_{S in H} AND_{i in S} x_i (upward closure of H) and f_H^d(x) = NOT f_H(NOT x) = AND_S OR_{i in S} x_i = indicator of Hit(H):
+(i) OBDD_pi(f^d) = OBDD_pi(f) for every order (swap inputs and output); (ii) Tr(H) = Min(Hit(H)) = PI(f_H^d).
+So "OBDD(f_H) poly for every order, ZDD(Tr(H)) exponential for every order" says exactly: monotone g = f_H^d with poly OBDD under every order and
+exponential PI-set ZDD under every order, i.e. the Q-same/Q-best denial for g. It is the G_m statement. Nakamura's grid example (rows+columns) is NOT such an example:
+its f_H = "some row or some column is all ones" and f^d = "every row and column has a one"; I expect OBDD(f^d) to be exponential for the natural orders
+(only inferred, not computed; one would need an all-orders argument). So the literature gives the weak variant only; the poly-OBDD clause is where our result adds content.
+
+### 11.4 Net effect on novelty
+Safe wording: "Nakamura–Nishino–Denzumi (Thm 12) show that minimal hitting sets of a poly-ZDD hypergraph can need exponential ZDD size for every order; we show this persists
+even when the hypergraph's up-closure (equivalently the dual monotone function) has poly OBDD for every order." The weaker blow-up itself must not be claimed as new.

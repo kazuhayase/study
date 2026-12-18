@@ -112,8 +112,11 @@ Proposition D. The hitting-set function of the input, ∧_{N∈PI(G_m^d)} ∨_{i
    sub-ZDDs p′. HIT(LO(p′)) is a cofactor, but HIT(HI(p′)) need not be. Numerically N(p) = B_σ(G_m) for m ≤ 11 under 5
    orders, by the reviewer's simulation; evidence only. The explicit-input steps 1 and 4 are exponential trivially, because
    |H| ≥ C(m, k+1).)
-3. Not checked: whether the dualization blow-up statement of §3 (with or without the poly-OBDD clause) already appears in the
-   literature. Without the clause, the mesh edge family E(M_k) may already exhibit a blow-up of this kind, since its generated
-   function has exponential OBDD.
+3. Prior work (checked 2026-12-18, docs/lit-novelty.md §11). Without the poly-OBDD clause the blow-up is **known**:
+   Nakamura–Nishino–Denzumi, ISAAC 2024 (LIPIcs 322:52, arXiv:2403.05074), Thm 12: the rows and columns of an m×m grid
+   have a poly ZDD for every order, while their minimal hitting sets (the permutation matrices) need 2^{Ω(m)}/m ZDD nodes for
+   every order. Only the strengthening of §3 (the generated monotone function, equivalently its dual, also has poly OBDD for
+   every order) is not found; it is equivalent to the G_m result itself. Credit Thm 12 for the blow-up and claim only the
+   strengthening.
 4. Reviewer's side observation (curiosity, not a claim): Z_{π0}(PI(G_m^d)) = B_{π0}(G_m) exactly for m = 3..13; this identity
    fails for random monotone functions.

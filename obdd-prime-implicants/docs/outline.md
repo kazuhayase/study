@@ -84,7 +84,8 @@ Remarks: strongest ordering separation; exponents 2^{Ω(√n)} vs 2^{Ω(n)}. Sou
 **Lemma F** (maximal false points of G_m, three types), closed-form count, **Proposition E** (PI(G_m^d) poly for every
 order). **Theorem 3**: minimal transversals can blow a ZDD up exponentially under every order although the input ZDD and the
 hitting-set BDD (= G_m) are poly under every order; Toda–Minato steps 2–3; output-polynomial dualization is open
-(Fredman–Khachiyan), so this is a size statement. Source: proofs/xai-cxp.md.
+(Fredman–Khachiyan), so this is a size statement. The blow-up itself, without the poly-OBDD clause, is Nakamura–Nishino–Denzumi
+ISAAC 2024 Thm 12 (grid rows/columns → permutation matrices): credit it and claim only the strengthening. Source: proofs/xai-cxp.md.
 
 ## 7. Applications (≈2 pages)
 
@@ -146,7 +147,7 @@ XAI-facing paper later.
 ## Before submission (checklist)
 
 - **[check]** Novelty: paywalled Coudert 1994 survey (Integration 17), Coudert–Madre DAC'92 / Kluwer'93 / RAMS'93, Rauzy 1993 /
-  2001, Knuth 7.1.4 around (137) and exercises; dualization ZDD blow-up in the literature (proofs/xai-cxp.md Remark 3).
+  2001, Knuth 7.1.4 around (137) and exercises. (Dualization blow-up: done 2026-12-18, weak form known, docs/lit-novelty.md §11.)
 - **[check]** Hayase–Imai TOCS'98 theorem numbering and the abstract's wording (author's recollection recorded 2026-12-18).
 - **[check]** Regulatory sources for §7.3.
 - Full-draft review by proof-critic (fresh context) after writing; consistency of n vs m and of order quantifiers.
