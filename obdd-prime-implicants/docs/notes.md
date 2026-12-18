@@ -239,3 +239,12 @@ Verdict: **nothing found** — no prior art for G_m or for the monotone-Min blow
 - Distinguish the complete reason (a Boolean function; for 1^n it equals f, so it is small) from the reason family χ(PI(f)).
 - Evidence (not proof, π0, m ≤ 16, results/gm_dual_pi0.csv): the CXp family of 1^n stays about the size of f (917 vs 880 at
   m = 16), while the AXp family grows about ×1.9 per step of m → conjecture: G_m separates compact CXps from non-compact AXps.
+
+## 2026-12-18 — proof-critic review of docs/xai.md §1–§3
+
+- Verdict **accept with fixes** (`proofs/reviews/xai-2026-12-18.md`); all 10 fixes applied; §1–§3 status → reviewed.
+- One real error fixed: §2 claimed per-feature queries ("i in some / every reason") are hit by the blow-up; they are linear-time
+  on the OBDD (relevance of x_i in the restriction; f(x − e_i) = 0, Darwiche–Hirth Prop. 4). The theorem rules out only the
+  OBDD/ZDD route to counting/enumeration, not those tasks.
+- Toda: no end-to-end dualization claim (inside the pipeline the input would be ZDD(PI(G_m^d)), conjecturally small).
+- Reviewer evidence (not proof): Shih Alg. 5 simulated under π0, m = 3..7 — reduced ternary ODD size = OBDD(χ) size.

@@ -1,8 +1,12 @@
 # XAI direction: what G_m says about explanations of monotone classifiers
 
-Status: **draft (2026-12-18, main session)**. The corollaries in §3 are short reductions to the reviewed
-G_m theorem (`proofs/slice-weighted-sum.md`), but they have **not** been reviewed by proof-critic yet.
-Literature statements below rely on `docs/lit-novelty.md` §4 (keyword scan + targeted passages, not full reads).
+Status: **reviewed (2026-12-18)** for §1–§3 — proof-critic (fresh context) verdict *accept with fixes*, all fixes applied
+(`proofs/reviews/xai-2026-12-18.md`). The reviewer read the definitions in the cited sources (Shih–Choi–Darwiche Def. 5 and
+Alg. 4–5; Darwiche–Hirth Def. 1–2, Thm 2, Prop. 4, Thm 8; Marques-Silva et al. eqs. (1)–(2); Toda–Minato Alg. 2, Thm 2).
+§4–§5 are evidence and open questions, not reviewed claims.
+
+Convention: the "OBDD (ZDD) of a family" of subsets of [n] means the OBDD of its characteristic function χ over the n features
+(resp. its ZDD).
 
 ## 1. Dictionary
 
@@ -11,25 +15,32 @@ Instance: a point x ∈ {0,1}^n with decision f(x).
 
 | XAI notion | Source | For monotone f |
 |---|---|---|
-| PI-explanation of instance x | Shih–Choi–Darwiche, IJCAI 2018 | minimal term t ⊆ literals of x with t ⊨ f (or ⊨ ¬f) |
-| sufficient reason of x | Darwiche–Hirth 2020/2022 | same object as PI-explanation |
-| abductive explanation (AXp) | Ignatiev / Marques-Silva line | same object (minimal set of features fixed to their values in x that guarantees the prediction) |
-| contrastive explanation (CXp) | same line | minimal set of features whose change can flip the prediction; CXps and AXps of x are minimal hitting sets of each other |
-| complete reason of x | Darwiche–Hirth | the disjunction of all sufficient reasons of x, as a Boolean function (a linear-size monotone NNF circuit) |
+| PI-explanation of instance x | Shih–Choi–Darwiche, IJCAI 2018, Def. 5 | minimal partial instance z ⊆ x with f(x') = f(x) for all x' ⊇ z, i.e. a minimal term t ⊆ literals of x with t ⊨ f (or ⊨ ¬f) |
+| sufficient reason of x | Darwiche–Hirth (arXiv:2002.09284), Def. 1 | same object as PI-explanation |
+| abductive explanation (AXp) | Marques-Silva et al. 2021 (arXiv:2106.00154), eq. (1) | same object (minimal set of features fixed to their values in x that guarantees the prediction) |
+| contrastive explanation (CXp) | same, eq. (2) | minimal set Y of features such that some z agreeing with x outside Y has a different prediction (Y is freed to any value); CXps and AXps of x are minimal hitting sets of each other (credited there to Ignatiev et al. 2020) |
+| complete reason of x | Darwiche–Hirth, Def. 2, Thm 2, Thm 8 | the disjunction of all sufficient reasons of x, as a Boolean function; its PIs are the sufficient reasons; a monotone NNF circuit (every literal is a literal of x) computable in time linear in a Decision-DNNF of the classifier, e.g. its OBDD |
 
-**Lemma A (reduction to minimal true points).** Let f be monotone and f(x) = 1, S = supp(x). A term t consistent with x
-entails f iff f(1_P) = 1, where P is the set of its positive literals. Its weakest consistent assignment is 1_P, and f is monotone.
-Hence negative literals are never needed. The sufficient reasons of x are exactly the terms ∧_{i∈T} x_i with T a minimal true
-point of f and T ⊆ S, that is PI(f|_{x_i=0, i∉S}). Dually, for f(x) = 0 they are ∧_{i∈N} ¬x_i with N ⊆ [n]∖S minimal such that
-f(1 − 1_N) = 0, that is the prime implicants of the dual f^d restricted to [n]∖S.
+**Lemma A (reduction to minimal true points).** Let f be monotone and f(x) = 1, S = supp(x). A term t consistent with x, with
+positive literals P ⊆ S, entails f iff f(1_P) = 1: every assignment satisfying t is ≥ 1_P componentwise, 1_P satisfies t, and f
+is monotone. Entailment therefore depends only on P, so a minimal entailing term has no negative literals and its P is minimal
+in {P ⊆ S : f(1_P) = 1}. Because f⁻¹(1) is upward closed, such P are exactly the minimal true points of f contained in S. So the
+sufficient reasons of x are the terms ∧_{i∈T} x_i with T ∈ PI(f), T ⊆ S, i.e. PI(f|_{x_i=0, i∉S}). Dually, for f(x) = 0 the
+sufficient reasons are ∧_{i∈N} ¬x_i, where N ranges over the elements of PI(f^d) contained in [n]∖S (f^d(z) = ¬f(¬z), so
+f^d(1_N) = 1 iff f(1 − 1_N) = 0; the largest assignment satisfying such a term is 1 − 1_N).
 
-Special case x = 1^n: the sufficient reasons of the all-ones instance are **all of PI(f)**. Its CXps are the minimal N with
-f(1 − 1_N) = 0, that is PI(f^d), the minimal transversals of PI(f).
+Special case x = 1^n (a positive instance whenever f ≢ 0): the sufficient reasons of the all-ones instance are **all of
+PI(f)**. Its CXps are the minimal N with f(1 − 1_N) = 0, i.e. PI(f^d), the minimal transversals of PI(f). (By monotonicity the
+witness z of a CXp Y can be taken as 1 − 1_Y; for Boolean features, freeing and flipping give the same minimal sets.)
 
-**Representations of the set of reasons.** Shih–Choi–Darwiche compile the PI-explanations into an ODD with three values per
-variable (absent / positive / negative). For monotone f and a positive instance every reason uses only {absent, positive}, so
-fixing the negative branch to 0 turns this ODD, node for node, into an OBDD of χ(reasons) for the same order. Therefore
-OBDD_σ(χ(reasons)) ≤ ODD_σ size. A ZDD of the family of reasons is within a factor O(n) of either.
+**Representations of the set of reasons.** Shih–Choi–Darwiche compile PI-explanations into a ternary ODD with values ∗ / 1 / 0,
+which are our absent / positive / negative, in the order π of the input OBDD (Alg. 4 pi-cover: prime implicants of f; Alg. 5
+pi-inst: prime implicants compatible with x). Keep the ∗-edge as the 0-edge and the 1-edge as the 1-edge, and drop the 0-edge.
+Each ODD node becomes a binary node with the same label, and a skipped variable remains a don't-care. This yields a possibly
+unreduced σ-OBDD of χ of the positive-only terms of the family, which is χ(reasons) for a positive instance of a monotone f;
+reducing only shrinks it. Hence OBDD_σ(χ(reasons)) ≤ ODD_σ for any ODD in order σ, reduced or not. Also
+ZDD_σ ≤ O(n)·OBDD_σ(χ) ≤ O(n)·ODD_σ; only this direction is used. (For an antichain the reduced OBDD of χ skips variables only
+into ⊥, so for a reduced ODD the two sizes coincide; observed for G_m, m = 3..7, by the reviewer's simulation of Alg. 5.)
 
 ## 2. The point to keep straight
 
@@ -38,28 +49,43 @@ Two different objects:
 - **the set of reasons** (a family of terms), i.e. χ(PI(f)). The G_m result is about this object.
 
 So "the reason circuit is linear-size" (Darwiche–Hirth) and "the reason family has no small OBDD/ZDD" (below) are compatible.
-The blow-up hits exactly the representations used for **counting reasons, enumerating them with small delay, and
-querying the reason family** (e.g. "does feature i occur in some reason / in every reason?").
+The blow-up hits any method that materialises the reason family as an OBDD/ZDD (e.g. ZDD-based counting, poly-delay
+enumeration by path traversal, or family-algebra queries on the reason ZDD). It does not by itself make these tasks hard:
+counting or enumeration might go through other representations (§5.4). Some per-feature queries remain easy for monotone f:
+i occurs in some reason of a positive x iff f|_{x_j=0, j∉S} depends on x_i, and i occurs in every reason iff f(x − e_i) = 0
+(Darwiche–Hirth Prop. 4: necessary characteristics are those implied by the complete reason). Both are linear-time on the OBDD.
 
-## 3. Corollaries of the G_m theorem (draft, to be reviewed)
+## 3. Corollaries of the G_m theorem (reviewed)
 
-Recall: n = m + O(log m); OBDD_{π0}(G_m) = O(m³); OBDD_σ(χ(PI(G_m))) ≥ 2^{m/3−O(log m)} for every order σ (m ≥ 16).
+Recall (`proofs/slice-weighted-sum.md`): n = m + O(log m); OBDD_{π0}(G_m) = O(m³) = O(n³); for every order σ and m ≥ 16,
+OBDD_σ(χ(PI(G_m))) ≥ C(⌊m/3⌋, ⌊m/6⌋) = 2^{m/3−O(log m)} = 2^{Ω(n)}, and likewise ZDD_σ(PI(G_m)) by the ZDD versions of Lemmas
+2–3 given after the Theorem.
 
-**Corollary 1 (single decision).** There are monotone classifiers G_m with an O(m³)-node OBDD such that, for the single
-positive instance x = 1^n, the family of all sufficient reasons (PI-/AXp-explanations) of the decision has OBDD and ZDD size
-2^{Ω(m)} **under every variable order**. *Proof:* Lemma A with x = 1^n gives reasons = PI(G_m); apply the theorem (ZDD version:
-Lemmas 2–3 of the proof are already stated for ZDDs).
+**Corollary 1 (single decision).** For m ≥ 16 the monotone classifier G_m has an O(m³)-node OBDD under π0 (= O(n³)), and for
+the single instance x = 1^n, which is positive (|a| = m ≥ k + 2), the family of all sufficient reasons (PI-/AXp-explanations)
+of the decision has OBDD and ZDD size ≥ C(⌊m/3⌋, ⌊m/6⌋) = 2^{Ω(n)} **under every variable order**. *Proof:* Lemma A with
+x = 1^n gives reasons = PI(G_m); apply the theorem.
 
-**Corollary 2 (global).** The same holds for the family of all sufficient reasons of all positive decisions, ∪_{x: f(x)=1}
-reasons(x) = PI(f). By Lemma A every element is a minimal true point, and each minimal true point T is a reason of x = 1_T.
+**Corollary 2 (global).** The family ∪_{x: f(x)=1} reasons(x) of all sufficient reasons of all positive decisions equals PI(f)
+(⊆ by Lemma A; ⊇ since each T ∈ PI(f) is a reason of x = 1_T, or already of 1^n). So the bound of Corollary 1 holds for it; it
+already follows from x = 1^n alone. If negative decisions are included, restricting the ternary family to positive-only terms
+still yields PI(f) (every negative reason has N ≠ ∅), so the bound persists.
 
-**Corollary 3 (symbolic explanation compilers).** The Coudert–Madre-style compilation of Shih–Choi–Darwiche 2018 (OBDD
-classifier → ODD of PI-explanations) has output of size 2^{Ω(m)} on G_m for every order, even though the input OBDD has O(m³)
-nodes under π0. The same holds for the MIN step of Toda's BDD-based dualization (Toda–Minato JSAI 2013, Thm 2:
-O(|q|·L(q)²), where L(q) is at least the output size). *Proof:* the representation remark in §1.
+**Corollary 3 (symbolic explanation compilers).** Shih–Choi–Darwiche's Alg. 5 (pi-inst) on the instance x = 1^n, and equally
+Alg. 4 (pi-cover), whose output for monotone f encodes PI(f), return a ternary ODD (values 0/1/∗) in the input OBDD's order π
+that encodes exactly PI(G_m). By the remark in §1 its size is ≥ OBDD_π(χ(PI(G_m))) ≥ C(⌊m/3⌋, ⌊m/6⌋) = 2^{Ω(m)} for every π
+(m ≥ 16). In particular, with π = π0 the input OBDD has O(m³) nodes. This answers negatively, for ODD size, the hope stated
+there that "those [prime implicants] compatible with an instance may be small".
 
-Contrast (opposite direction, Hayase–Imai 1996/98): there are monotone f with exponential OBDD (all orders, e.g. via the mesh
-independent-set function) but a small PI family. So "hard to compile the classifier" and "hard to represent its explanations"
+The same lower bound applies to the MIN step of Toda's BDD-based dualization (Toda–Minato JSAI 2013, Alg. 2) run standalone on
+q = BDD_π(G_m): its output ZDD is 2^{Ω(m)} for every π, so any implementation needs exponential time, while |q| = O(m³) for
+π = π0. Thm 2 there gives the upper bound O(|q|·L(q)²) with L(q) ≥ |MIN(q)|; G_m shows L(q) can be exponential in |q|.
+(Inside the full dualization pipeline, q = HIT(p) would require input p = ZDD(PI(G_m^d)); whether that is small is the open
+conjecture of §4, so no claim about end-to-end dualization is made.)
+
+Contrast (opposite direction, Hayase–Imai 1996/98, Thm 3.3): f = ¬χ(IS(M_k)) on the k×k mesh (n = k²) is monotone with OBDD
+size exponential — 2^{Ω(√n)} by our reading of Lemma 3.2 (docs/background.md) — under every order, while χ(PI(f)) (the edge
+set) has polynomial OBDD size under every order. So "hard to compile the classifier" and "hard to represent its explanations"
 are independent in both directions.
 
 ## 4. Evidence on the contrastive side (experiment, NOT proof)
@@ -81,7 +107,7 @@ If it holds, G_m separates the two explanation types: the contrastive family is 
 
 ## 5. Open questions / next steps
 
-1. proof-critic review of Lemma A and Corollaries 1–3 (short; fresh context).
+1. ~~proof-critic review of Lemma A and Corollaries 1–3~~ done 2026-12-18 (accept with fixes, applied).
 2. Prove or refute the conjecture in §4 (CXp side small under π0). Mechanism: by Lemma A, PI(f^d) corresponds to complements of
    maximal false points; for G_m the maximal false points sit at weights k and k+1 with simple y-structure.
 3. Is there a monotone f where **both** AXp and CXp families of 1^n blow up (Q for f and f^d simultaneously)?
@@ -89,5 +115,6 @@ If it holds, G_m separates the two explanation types: the contrastive family is 
    from a d-DNNF would still be easy if it exists.
 5. Literature still unchecked for this framing: Huang–Izza–Ignatiev–Marques-Silva 2021 (graph-based classifiers, incl. OBDDs);
    any XAI paper that stores explanations in ZDDs.
-6. Write-up use: one paragraph of motivation plus Corollaries 1 and 3 in the paper. The XAI audience reads "the explanation
-   set of one decision of a small monotone OBDD classifier can be exponentially large to represent, for every order".
+6. Write-up use: one paragraph of motivation plus Corollaries 1 and 3 in the paper. Wording for the XAI audience: "the set of
+   sufficient reasons of a single decision of a monotone classifier has exponential OBDD/ZDD size under every variable order,
+   although the classifier has a cubic-size OBDD under one order and its complete reason (here f itself) stays that small".
