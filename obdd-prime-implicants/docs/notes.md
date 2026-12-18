@@ -271,3 +271,24 @@ Verdict: **nothing found** — no prior art for G_m or for the monotone-Min blow
   fixes, applied (proofs/reviews/coudert-b-propD-2026-12-18.md). proofs/coudert-b.md is now fully **reviewed**; Theorem B(ii)
   upgraded: G_m is poly-size for every order, PI(G_m) exponential for every order — the strongest ordering separation, mirror
   of Hayase 1996's mesh example. Reviewer's check scripts committed as experiments/check_propd_{orders,climb}.py.
+
+## 2026-12-18 — Novelty check, non-monotone version of Coudert's (3) (literature-scout)
+
+- Verdict: **nothing found** (no prior example of small OBDD(f) with superpolynomial ZDD/CS/meta-product/TDD of PI(f), monotone or not; no claim that
+  it is open other than Hayase 1996, no polynomial-bound claim). Details: docs/lit-novelty.md section 10.
+- Read in text: Minato IEICE 1993 and STTT 2001, Mishchenko ZDD tutorial, Liem–Dubslaff arXiv:2608.05943, Simon–del Val IJCAI 2001, Iguchi–Sasao–Matsuura
+  ASP-DAC 1997, Knuth bdd15.w (no "prime"): none has a worst-case size result for the set of all primes vs BDD(f).
+- Gaps (paywalled/blocked): Coudert–Madre DAC'92 / Kluwer'93 / RAMS'93, Coudert Integration 1994, Sasao TDD chapter body, Hachtel–Somenzi 1996,
+  Knuth TAOCP 4A 7.1.4 exercises, Marquis IJCAI'95 (only second-hand abstract).
+
+## 2026-12-18 — CXp conjecture proved (draft): proofs/xai-cxp.md
+
+- Lemma F: maximal false points of G_m are exactly three types (|a| = k+1, |y| = t−1; |a| = k, y = [r]∖{j0}, j0 ∈ code(L(a));
+  |a| = k−1, y = [r]); closed-form count of PI(G_m^d) matches computation (m = 3..16).
+- Proposition E: χ(PI(G_m^d)) (CXps of 1^n) has OBDD/ZDD size poly(n) under **every** order (same triple-state argument as
+  Proposition D); O(m³) under π0.
+- Corollary: for one decision of G_m, AXp family exponential for every order, CXp family poly for every order. Equivalently,
+  minimal-transversal (dualization) can blow a ZDD up exponentially for every order, with input ZDD and the intermediate
+  hitting-set BDD (= G_m) both poly for every order — settles the end-to-end Toda–Minato case left open in docs/xai.md §3.
+- Evidence: experiments/check_cxp_gm.py → results/gm_cxp_check.csv (m ≤ 12, characterisation equal, per-level bound ratio ≤ 0.57).
+- Status: draft, proof-critic review pending.

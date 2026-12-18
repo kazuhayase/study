@@ -106,3 +106,57 @@ and APIs are incomplete for pre-2000 papers and for Japanese-language/RIMS items
   G_m shows L(q) can be exponential in |q|. Not prior art. SEA 2013 chapter itself still not read.
 - Hayase–Imai wording: per the author's recollection, the remark concerns the "OBDD(f) first" pipeline (opposite
   direction). See notes.md 2026-12-18.
+
+## 10. Non-monotone check (2026-12-18)
+
+Question: was any example (monotone or not) already published with small OBDD of f but superpolynomial ZDD / CS /
+meta-product BDD / TDD of the set of prime implicants (Coudert SODA'95 open question (3), f arbitrary)?
+Labels: **verified** = read in text; **abstract-only**; **not verified**. Texts fetched to a scratch dir, not committed.
+
+### Verdict: NOTHING FOUND (no prior art, and no statement that the direction is open or polynomially bounded). Not a proof of absence.
+Most of the primary Coudert–Madre/Coudert/Sasao items are paywalled or bot-blocked, so the verdict rests on the items below
+plus the earlier sections. The one residual risk is a worst-case remark inside Coudert 1994 / Coudert–Madre 1992–93 / Sasao's TDD chapter.
+
+### 10.1 Read in text (open access), no relevant statement
+- Minato, "Fast generation of prime-irredundant covers from BDDs", IEICE Trans. E76-A(6):967 (1993) (Hokkaido eprint PDF): **verified**.
+  Produces ONE irredundant prime cover (ISOP), not the set of all PIs. Only size remark: random functions, BDD and cube set both grow
+  exponentially (empirical, Table 3). No worst-case comparison of BDD(f) vs diagram of PIs.
+- Minato, "Zero-suppressed BDDs and their applications", STTT 3(2):156–170 (2001), DOI 10.1007/s100090100038 (Hokkaido eprint PDF): **verified**
+  (keyword scan of whole text + the prime passages). Only says ZBDD beats OBDD by at most a factor n; discusses ISOP and unate cube set algebra;
+  no all-primes size bound, no lower bound.
+- Mishchenko, "An Introduction to Zero-Suppressed BDDs" (tutorial, 2001; U. Toronto copy): **verified** (keyword scan + Sec. 7.1). Describes the
+  Coudert–Madre/Morreale recursion Primes(F) (3 recursive calls on F0, F1, F0&F1) and Cudd_zddPrimes; reports speed on Espresso benchmarks; no size bound.
+- Liem–Dubslaff, "Implicit Computation of Filtered Prime Implicants", arXiv:2608.05943v2 (Sept. 2026): **verified** (keyword scan + Sec. 2). Uses
+  Coudert–Madre meta-product BDDs with order o1<s1<x1<...; says only "a Boolean function may possess exponentially many PIs [3]" (3 = Chandra–Markowsky-type
+  count reference). No worst-case meta-product size result. Not prior art.
+- Simon–del Val, "Efficient Consequence Finding", IJCAI 2001 (labri.fr PDF): **verified** (keyword scan). ZBDD prime IMPLICATES from a CNF input;
+  only remarks that some theories with exponentially many clauses have poly-size ZBDDs (the opposite, benign direction). Not prior art.
+- Iguchi–Sasao–Matsuura, "On Properties of Kleene TDDs", ASP-DAC 1997: **verified** (keyword scan). Only compares node counts of BDD vs Kleene-TDD of the
+  SAME function f (N(BDD) <= N(TDD)); nothing about PI-set diagrams.
+- Mishchenko-style/ISOP literature and Hayase 1996 itself (RIMS Kokyuroku 950, **verified**, already in background.md): abstract frames the result as
+  solving questions in [3]; direction = monotone f with O(n) DNF and exponential OBDD (large BDD(f), small PI-set OBDD side). Opposite direction to G_m.
+
+### 10.2 Abstract / secondary only
+- Sasao, "Ternary decision diagrams and their applications" (book chapter, Springer; springerprofessional.de abstract page, **abstract-only**):
+  defines ROATDD / PTDD whose 1-paths are implicants / prime implicants; states TDD upper bounds O(3^n/n) (arbitrary) and O(n^3) (symmetric) [exponent
+  restored by me from garbled text]; reports a fast all-primes generator. NO PTDD-vs-BDD comparison visible in the abstract. Chapter body **not verified**.
+- Marquis, "Knowledge compilation using theory prime implicates", IJCAI 1995: only seen through a ResearchGate abstract snippet (second hand): says a BDD
+  compilation can be exponentially smaller than the prime-implicate compilation. That is about the explicit CNF set of prime implicates (count of PIs),
+  not a ZDD of the set: it would be the "exponentially many PIs" statement, NOT prior art. **not verified**.
+- Remenyte-Prescott & Andrews, "Analysis of non-coherent fault trees using ternary decision diagrams", Proc. IMechE O 222(2) (2008): PDF came back as HTML,
+  **not verified**. Fault-tree TDD work; claims, if any, are empirical.
+
+### 10.3 Not obtainable (paywalled or bot-challenged) (user to fetch)
+Coudert–Madre DAC 1992 (10.1109/DAC.1992.227866); Coudert–Madre in Sasao (ed.), Logic Synthesis and Optimization, Kluwer 1993 (10.1007/978-1-4615-3154-8_2);
+Coudert–Madre RAMS 1993 (10.1109/RAMS.1993.296849); Coudert, Integration 17(2):97–140 (1994) (10.1016/0167-9260(94)00007-7); Sasao TDD chapter body;
+Kettle–King–Strzemecki, "Widening ROBDDs with prime implicants", TACAS 2006 (10.1007/11691372_7; Springer served an auth redirect, not followed;
+abstract level: uses PIs to widen ROBDDs, no lower-bound claim known); Yasuoka thesis, Kyoto 1997 (repository page returns only a header, JS gate);
+core.ac.uk and Kyoto RIMS 876 items returned a Cloudflare / HTML gate (not evaded). Hachtel–Somenzi book, Villa–Brayton–Sangiovanni-Vincentelli: no OA text,
+no search hit mentioning a lower bound. Knuth TAOCP 4A 7.1.4: book not available; Knuth's own bdd15.w (ZDD program, cs.stanford.edu) fetched and has NO
+"prime" occurrences (**verified** by grep), so no prime-implicant routine/remark there; exercise statements not verified.
+
+### 10.4 Targeted searches
+Web + OpenAlex + Semantic Scholar queries combining "prime implicants" with ZBDD/ZDD/meta-product/ternary DD and exponential/lower bound/size: results
+only Hayase 1996 (opposite direction), the engineering papers above, a patent remark (US 5434794 snippet, second hand: meta-product size is unrelated
+to the cube count; for sparse networks meta-products can get large) and Nakamura et al. 2024 (non-monotone Min/Max on family ZDDs, already screened;
+it concerns operations on ZDD inputs, not the PI set of a BDD). No explicit claim that (3) is open beyond Hayase 1996, none of a polynomial bound.
