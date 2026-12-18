@@ -80,15 +80,19 @@ there that "those [prime implicants] compatible with an instance may be small".
 The same lower bound applies to the MIN step of Toda's BDD-based dualization (Toda–Minato JSAI 2013, Alg. 2) run standalone on
 q = BDD_π(G_m): its output ZDD is 2^{Ω(m)} for every π, so any implementation needs exponential time, while |q| = O(m³) for
 π = π0. Thm 2 there gives the upper bound O(|q|·L(q)²) with L(q) ≥ |MIN(q)|; G_m shows L(q) can be exponential in |q|.
-(Inside the full dualization pipeline, q = HIT(p) would require input p = ZDD(PI(G_m^d)); whether that is small is the open
-conjecture of §4, so no claim about end-to-end dualization is made.)
+(Inside the full dualization pipeline, q = HIT(p) requires input p = ZDD(PI(G_m^d)). That family is poly for every order by
+proofs/xai-cxp.md Proposition E (reviewed 2026-12-18), so the ZDD→ZDD part of the pipeline has polynomial input and
+exponential output; see proofs/xai-cxp.md Remark 2.)
 
 Contrast (opposite direction, Hayase–Imai 1996/98, Thm 3.3): f = ¬χ(IS(M_k)) on the k×k mesh (n = k²) is monotone with OBDD
 size exponential — 2^{Ω(√n)} by our reading of Lemma 3.2 (docs/background.md) — under every order, while χ(PI(f)) (the edge
 set) has polynomial OBDD size under every order. So "hard to compile the classifier" and "hard to represent its explanations"
 are independent in both directions.
 
-## 4. Evidence on the contrastive side (experiment, NOT proof)
+## 4. Evidence on the contrastive side (experiment, NOT proof) — now proved
+
+**Update 2026-12-18:** the conjecture below is proved, for every order (not only π0): proofs/xai-cxp.md, Proposition E
+(reviewed). The table is kept as the original evidence.
 
 Computed 2026-12-18 under π0 (`experiments/dual_gm.py` → `results/gm_dual_pi0.csv`, m = 3..16; sizes include both terminals):
 

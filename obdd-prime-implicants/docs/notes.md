@@ -292,3 +292,6 @@ Verdict: **nothing found** — no prior art for G_m or for the monotone-Min blow
   hitting-set BDD (= G_m) both poly for every order — settles the end-to-end Toda–Minato case left open in docs/xai.md §3.
 - Evidence: experiments/check_cxp_gm.py → results/gm_cxp_check.csv (m ≤ 12, characterisation equal, per-level bound ratio ≤ 0.57).
 - Status: draft, proof-critic review pending.
+- proof-critic review of proofs/xai-cxp.md: **accept with fixes**, applied (proofs/reviews/xai-cxp-2026-12-18.md) → reviewed.
+  Corrected: output-polynomial dualization is open (not known), Toda–Minato claim restricted to the ZDD→ZDD part (steps 2–3;
+  N(p) of their Thm 1 not claimed). Open literature check: is the dualization ZDD blow-up (with the poly-OBDD clause) known?
