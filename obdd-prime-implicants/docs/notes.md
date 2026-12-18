@@ -295,3 +295,12 @@ Verdict: **nothing found** — no prior art for G_m or for the monotone-Min blow
 - proof-critic review of proofs/xai-cxp.md: **accept with fixes**, applied (proofs/reviews/xai-cxp-2026-12-18.md) → reviewed.
   Corrected: output-polynomial dualization is open (not known), Toda–Minato claim restricted to the ZDD→ZDD part (steps 2–3;
   N(p) of their Thm 1 not claimed). Open literature check: is the dualization ZDD blow-up (with the poly-OBDD clause) known?
+
+## 2026-12-18 — Denial version reviewed; insurance examples
+
+- docs/xai.md §5 item 7 (approval classifier G_m^d, rejected applicant 0^n: AXp family exponential for every order, CXp family
+  poly for every order) reviewed: accept with fixes, applied (proofs/reviews/xai-denial-2026-12-18.md). Key additions: the
+  symmetry (κ, x) ↔ (κ^d, ¬x); the **mirror case** (classifier G_m, applicant 0^n: AXps poly, CXps exponential), so neither
+  explanation type is compact in general; "incompressible" wording replaced (complete reason stays small).
+- User suggested life-insurance underwriting and claims assessment as further monotone, accountability-driven examples;
+  recorded in docs/plan.md with the conditions under which monotonicity holds (orientation of variables, U-shaped factors).

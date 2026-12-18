@@ -74,7 +74,8 @@ still yields PI(f) (every negative reason has N ≠ ∅), so the bound persists.
 **Corollary 3 (symbolic explanation compilers).** Shih–Choi–Darwiche's Alg. 5 (pi-inst) on the instance x = 1^n, and equally
 Alg. 4 (pi-cover), whose output for monotone f encodes PI(f), return a ternary ODD (values 0/1/∗) in the input OBDD's order π
 that encodes exactly PI(G_m). By the remark in §1 its size is ≥ OBDD_π(χ(PI(G_m))) ≥ C(⌊m/3⌋, ⌊m/6⌋) = 2^{Ω(m)} for every π
-(m ≥ 16). In particular, with π = π0 the input OBDD has O(m³) nodes. This answers negatively, for ODD size, the hope stated
+(m ≥ 16). In particular, with π = π0 the input OBDD has O(m³) nodes, and by proofs/coudert-b.md Proposition D the input
+OBDD is poly(n) under every order π. This answers negatively, for ODD size, the hope stated
 there that "those [prime implicants] compatible with an instance may be small".
 
 The same lower bound applies to the MIN step of Toda's BDD-based dualization (Toda–Minato JSAI 2013, Alg. 2) run standalone on
@@ -122,11 +123,35 @@ If it holds, G_m separates the two explanation types: the contrastive family is 
 6. Write-up use: one paragraph of motivation plus Corollaries 1 and 3 in the paper. Wording for the XAI audience: "the set of
    sufficient reasons of a single decision of a monotone classifier has exponential OBDD/ZDD size under every variable order,
    although the classifier has a cubic-size OBDD under one order and its complete reason (here f itself) stays that small".
-7. **Denial version (draft, not reviewed; motivated by the finance framing in docs/plan.md).** Take the approval classifier
-   g := G_m^d (monotone; B_π(g) = B_π(G_m) = poly(n) for every π by Proposition D, since complementing inputs and output
-   preserves OBDD size). For the rejected applicant x = 0^n (g(0^n) = 0 since G_m(1^n) = 1), Lemma A (dual case) gives:
-   the reasons for the rejection (AXps of a negative decision) are the terms ∧_{i∈N} ¬x_i with N ∈ PI(g^d) = PI(G_m),
-   exponential OBDD/ZDD for every order (m ≥ 16); the "what to improve" sets (CXps: minimal Y with g(1_Y) = 1) are PI(g) =
-   PI(G_m^d), poly for every order (Proposition E). So for a single rejected customer the full set of reasons for denial can
-   be incompressible while the full set of minimal improvements is compact. To be reviewed before use.
+7. **Denial version (reviewed 2026-12-18, proofs/reviews/xai-denial-2026-12-18.md; motivated by the framing in
+   docs/plan.md).** Take the approval classifier g := G_m^d (monotone; B_π(g) = B_π(G_m) = poly(n) for every π by
+   Proposition D, since in a fixed order swapping lo/hi edges and the terminals is a bijection between reduced OBDDs). For the
+   rejected applicant x = 0^n (g(0^n) = ¬G_m(1^n) = 0, since |a| = m ≥ k+2):
+   - the AXps of this negative decision (as feature sets, Marques-Silva et al. eq. (1)) are exactly the N ∈ PI(g^d) = PI(G_m);
+     as terms (sufficient reasons / PI-explanations) they are ∧_{i∈N} ¬x_i. The family has OBDD and ZDD size
+     ≥ C(⌊m/3⌋, ⌊m/6⌋) = 2^{Ω(n)} under every order for m ≥ 16. The term version is covered by the §1 representation remark
+     with the 0-valued edge in place of the 1-valued edge (Shih et al. treat negative instances by running Alg. 4/5 on ¬g,
+     whose OBDD has size B_π(g)). Encoding a term by [n]∖N instead changes OBDD size not at all and ZDD size by at most a
+     factor O(n).
+   - the CXps (Marques-Silva et al. eq. (2)) are the inclusion-minimal Y with g(1_Y) = 1 ("improvement" = raising binary
+     features to 1, valid because g is monotone increasing), i.e. PI(g) = PI(G_m^d): poly(n) OBDD and ZDD under every order
+     (Proposition E, m ≥ 3). Consistent with duality: Tr(PI(G_m)) = PI(G_m^d).
 
+   Equivalently: for any classifier κ and instance x, the AXp and CXp families (as feature sets) of (κ, x) and of (κ^d, ¬x)
+   coincide, since z ↦ ¬z preserves "agrees with x on X" ↔ "agrees with ¬x on X" and κ(z) = κ(x) ↔ κ^d(¬z) = κ^d(¬x). With
+   κ = G_m and x = 1^n, this item is the Corollary of proofs/xai-cxp.md §3, transported (independently of Lemma A's dual case).
+
+   So for one specific rejected applicant (the all-zero profile) of a monotone approval classifier with a polynomial-size OBDD
+   under every order, the family of all sufficient reasons (AXps) of the denial has no polynomial-size OBDD or ZDD under any
+   variable order, while the family of all minimal improvement sets (CXps) has a polynomial-size OBDD and ZDD under every
+   order. Both families are exponentially large as sets, and the complete reason of the denial (here ¬g) has an OBDD as small
+   as g's; the blow-up concerns compiling the family as an OBDD/ZDD only. (This is not the regulatory notion of "principal
+   reasons for denial", which asks for a few reasons, not the whole AXp family.)
+
+   Mirror case: with approval classifier G_m and the rejected applicant 0^n, the roles swap: reasons for denial = PI(G_m^d)
+   (poly, every order), minimal improvement sets = PI(G_m) (exponential, every order, m ≥ 16). Which explanation family blows
+   up depends on the classifier; neither type is compact in general. (Whether both can blow up for the same instance is
+   item 3.)
+
+   Caution for illustrations: at small m (< 16) and orders other than π0, the AXp family is sometimes smaller than B(g) (e.g.
+   m = 12, reversed order: 1696 vs 2056). The separation is asymptotic; do not quote small-m numbers from other orders.

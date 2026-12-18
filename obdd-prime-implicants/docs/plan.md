@@ -37,7 +37,7 @@
 ## Follow-up directions noted 2026-12-17
 - Explainable AI: for monotone classifiers compiled to OBDD, sufficient reasons (PI-explanations,
   Shih–Choi–Darwiche line) are minimal true points; G_m (slice) suggests the set of all explanations
-  can be exponential for every order even when the classifier OBDD is small. Check the XAI
+  has an OBDD/ZDD that can be exponential for every order even when the classifier OBDD is small. Check the XAI
   literature (sufficient reasons / prime-implicant explanations of OBDD classifiers, monotone
   classifiers) for whether this is known and how to phrase it as a motivation/corollary.
 - Fault-tree analysis: minimal cut sets of coherent structure functions = PI(f) (Rauzy line).
@@ -51,9 +51,19 @@
 - User's view (2026-12-18): customer-facing AI is hard to deploy in finance and similar industries precisely because
   accountability cannot be met; so the XAI angle should be framed around that need, not only as a theoretical corollary.
 - Honest scope to keep in the text: G_m is a worst-case construction; one explanation of a monotone classifier is cheap,
-  and per-feature queries are linear on the OBDD (docs/xai.md §2). What fails is *compiling the whole explanation set* into an
-  OBDD/ZDD (the "compile once, answer many queries" approach, Shih–Choi–Darwiche), even for monotone classifiers; the
-  contrastive ("what to change") side can stay compact (proofs/xai-cxp.md).
+  and per-feature queries are linear on the OBDD (docs/xai.md §2). What can fail, in the worst case (one explicit family,
+  every variable order), is *compiling the whole explanation set* into an OBDD/ZDD (the "compile once, answer many queries"
+  approach, Shih–Choi–Darwiche), even for monotone classifiers with polynomial-size OBDDs under every order. This concerns the
+  OBDD/ZDD representation of the family only; the complete reason stays as small as the classifier, and no lower bound is
+  known for other representations (d-DNNF, SDD). The contrastive family can stay compact while the abductive one blows up
+  (proofs/xai-cxp.md), and vice versa (swap f and f^d, or the instances 1^n and 0^n; docs/xai.md §5 item 7).
 - Regulatory context to cite only after checking primary sources (not yet verified in this project): US ECOA / Regulation B
   adverse-action reasons; EU GDPR Art. 22 and Arts. 13–15 ("meaningful information about the logic involved"); EU AI Act
   Annex III (creditworthiness assessment as high-risk); Japanese FSA guidance on AI, if any.
+- Further accountability-driven examples suggested by the user (2026-12-18): life-insurance **underwriting** (risk factors as
+  0/1 indicators → decline / rated decisions are monotone; U-shaped factors such as BMI need two indicators; multi-level
+  outcomes become a chain of monotone threshold functions; numerical rating systems are weighted thresholds) and **claims
+  assessment** (payment requirements, defences and re-defences become monotone once every fact is oriented in the claimant's
+  favourable direction; a fact favourable in one requirement and unfavourable in another must be split into two variables).
+  Use them as motivation only; do not claim real rule sets look like G_m. Japanese supervisory guidance on claims-payment
+  explanation to be checked in primary sources before citing.

@@ -30,3 +30,4 @@ type: project
 - 2026-12-18 非単調も含めた新規性確認: 先行例見つからず（lit-novelty §10、有料一次資料: Coudert 1994サーベイ・Coudert–Madre DAC92/Kluwer93/RAMS93 が未読）。CXp予想を証明: proofs/xai-cxp.md（補題F: G_mの極大偽点は3型、命題E: CXp族は全順序でpoly）→ 1つの判定で AXp族は全順序で指数・CXp族は全順序でpoly。双対化(極小横断)のZDD爆発の系も。proof-critic accept with fixes→reviewed
 - 次の候補: Coudert–Madre等の有料文献、双対化ZDD爆発の文献確認、論文の下書き、Rauzy 2001（国会図書館の遠隔複写を検討中、Gmailに登録メールは無し）、出力サイズ依存の時間（PRIME-POSITIVE）、指数定数の改善、XAI 方向、Lean 形式化（段階4）、執筆（段階5）
 - 2026-12-18 論文の動機づけをユーザーと決定: 故障木解析（主）に加え、金融等の説明責任が求められる業界のXAIへの応用も明記する。ユーザーの見解:「対顧客へAIを直接使うのが難しいのは説明責任が果たせないから」。誠実な範囲: 説明1つや特徴ごとの問い合わせは容易、破綻するのは説明集合全体のコンパイル。規制（ECOA/Reg B、GDPR 22条、EU AI Act Annex III）は一次資料未確認なので引用前に確認（docs/plan.md）。否決版の系（g=G_m^d、0^nの否決理由族は指数・改善策族はpoly）を docs/xai.md §5.7 に draft で追加
+- 2026-12-18 否決版の系 reviewed（鏡像の場合も追加: 分類器 G_m・申込者0^n なら AXp族poly・CXp族指数 → どちらの説明が爆発するかは分類器次第）。ユーザー提案で生保の引受査定・支払査定も単調で説明責任が求められる例として plan.md に追加（変数の向きを揃える、BMIのようなU字因子は2指標に分ける等の条件つき）
