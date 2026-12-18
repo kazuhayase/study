@@ -35,3 +35,10 @@ type: project
 - 2026-12-18 今井研忘年会（翌週）の余興で話す前提で、今井先生への事前送付資料を Claude Doc として作成: https://claude.ai/artifact/4LpbwgAXgmk98FTT8u1ZsJ （非公開、ユーザーが共有・PDF書き出し）。AI(Claude)利用と「人間の査読は未」を明記。氏名の漢字は推測で書かない（署名は「早瀬」のみ）
 - 2026-12-18 ユーザーの氏名表記は「早瀬 千善」（読み: ハヤセ カズヨシ）。今井先生宛メールの Gmail 下書きを作成（PDF 4 ページ添付。宛先は先生のアドレス不明のため仮にユーザー自身、送信前に差し替え要）。忘年会用スライド 11 枚: https://claude.ai/artifact/A14QuEJ1Y53PnDcdJ59yVs （非公開）
 - 2026-12-18 証明ノート（英語・8p、docs/technote/note.html → ~/Downloads/Hayase_Coudert_q3_proof_note_draft.pdf）を作成し proof-critic で accept with fixes→全修正済み（XAI 段落の誤り: G_m^d@0^n は G_m@1^n と同型、逆転するのは G_m@0^n）。双対化 ZDD 爆発の弱い形は既知（Nakamura–Nishino–Denzumi ISAAC 2024 Thm 12）、新規なのは poly-OBDD 付きの強化のみ。ユーザーが週末にノートを確認してから今井先生へ 2 PDF 添付で送る予定（メール本文は ~/Downloads/今井先生宛メール本文.txt）
+- 2026-12-18 セッション終了時の引き継ぎ（次回はここから）:
+  - 待ち: ユーザーが週末に証明ノートを確認 → その後 J:COM アドレス（Mail.app）から今井先生へ 2 PDF（概要4p・証明ノート8p）添付で送る。送信はユーザーが行う。先生のアドレスは推測しない
+  - Mail.app の下書きは**古い本文・添付未確認のまま**。依頼があれば新しい本文（~/Downloads の txt）と 2 PDF で作り直す。Gmail 下書き（宛先はユーザー自身の仮置き）は不要になった
+  - ノートの GitHub リンクはコミット ebec882 に固定。ノートを直したら PDF を再生成し、固定コミットも更新する（ビルドは headless Chrome の print-to-pdf、MathJax の typeset 完了を目視確認）
+  - スライドは最後の更新の前に別の保存（版 021d、ユーザーの編集の可能性）が入っていた。次に触るときは最新版を読み直してから
+  - 残りの任意作業: 補題番号の通し番号化、本文で名前を挙げた文献（Coudert 1994、Rauzy 等）の文献表追加、未読の有料文献、Coudert の残り3問 (1)(4)(5)、論文本体（題名・投稿先・著者・AI開示はユーザーが決める）
+  - 教訓: CSV の χPI サイズは OBDD（終端込み）であり ZDD ではない。資料で「ZDD」と書かないこと
