@@ -41,3 +41,19 @@
   literature (sufficient reasons / prime-implicant explanations of OBDD classifiers, monotone
   classifiers) for whether this is known and how to phrase it as a motivation/corollary.
 - Fault-tree analysis: minimal cut sets of coherent structure functions = PI(f) (Rauzy line).
+
+## Write-up framing (decided with the user 2026-12-18)
+
+- Two application motivations, both stated in the paper: (1) fault-tree analysis (coherent structure functions are monotone
+  by definition; minimal cut sets = PI(f), minimal path sets = PI(f^d)); (2) XAI for accountability-driven domains such as
+  finance (credit decisions), where monotonicity constraints are common in practice and customer-facing use of AI is limited
+  by the need to explain decisions.
+- User's view (2026-12-18): customer-facing AI is hard to deploy in finance and similar industries precisely because
+  accountability cannot be met; so the XAI angle should be framed around that need, not only as a theoretical corollary.
+- Honest scope to keep in the text: G_m is a worst-case construction; one explanation of a monotone classifier is cheap,
+  and per-feature queries are linear on the OBDD (docs/xai.md §2). What fails is *compiling the whole explanation set* into an
+  OBDD/ZDD (the "compile once, answer many queries" approach, Shih–Choi–Darwiche), even for monotone classifiers; the
+  contrastive ("what to change") side can stay compact (proofs/xai-cxp.md).
+- Regulatory context to cite only after checking primary sources (not yet verified in this project): US ECOA / Regulation B
+  adverse-action reasons; EU GDPR Art. 22 and Arts. 13–15 ("meaningful information about the logic involved"); EU AI Act
+  Annex III (creditworthiness assessment as high-risk); Japanese FSA guidance on AI, if any.

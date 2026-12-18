@@ -122,3 +122,11 @@ If it holds, G_m separates the two explanation types: the contrastive family is 
 6. Write-up use: one paragraph of motivation plus Corollaries 1 and 3 in the paper. Wording for the XAI audience: "the set of
    sufficient reasons of a single decision of a monotone classifier has exponential OBDD/ZDD size under every variable order,
    although the classifier has a cubic-size OBDD under one order and its complete reason (here f itself) stays that small".
+7. **Denial version (draft, not reviewed; motivated by the finance framing in docs/plan.md).** Take the approval classifier
+   g := G_m^d (monotone; B_π(g) = B_π(G_m) = poly(n) for every π by Proposition D, since complementing inputs and output
+   preserves OBDD size). For the rejected applicant x = 0^n (g(0^n) = 0 since G_m(1^n) = 1), Lemma A (dual case) gives:
+   the reasons for the rejection (AXps of a negative decision) are the terms ∧_{i∈N} ¬x_i with N ∈ PI(g^d) = PI(G_m),
+   exponential OBDD/ZDD for every order (m ≥ 16); the "what to improve" sets (CXps: minimal Y with g(1_Y) = 1) are PI(g) =
+   PI(G_m^d), poly for every order (Proposition E). So for a single rejected customer the full set of reasons for denial can
+   be incompressible while the full set of minimal improvements is compact. To be reviewed before use.
+
