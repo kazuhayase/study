@@ -248,3 +248,22 @@ Verdict: **nothing found** — no prior art for G_m or for the monotone-Min blow
   OBDD/ZDD route to counting/enumeration, not those tasks.
 - Toda: no end-to-end dualization claim (inside the pipeline the input would be ZDD(PI(G_m^d)), conjecturally small).
 - Reviewer evidence (not proof): Shih Alg. 5 simulated under π0, m = 3..7 — reduced ternary ODD size = OBDD(χ) size.
+
+## 2026-12-18 — Coudert SODA'95 open questions re-checked against the source (user-supplied PDF, not committed)
+
+- Five questions, numbered (1)–(5) in Coudert's conclusion: (1) average complexity of binary BDD operations; (2) SOP size vs
+  BDD size (project's (a)); (3) "What is the relation between the size of a BDD and the size of the CS of the set of its prime
+  implicants?" (project's (b)); (4) a function polynomially minimizable by ESPRESSO-SIGNATURE (poly |max σ(f)|) but with
+  non-poly BDD for any order; (5) average gain of the limit lower bound in the search tree. User: (1), (4), (5) later.
+- Setting of (b) in the source: f arbitrary (not only monotone); CS = ZDD over the 2n literal-variables x⁺/x⁻ (Appendix B,
+  citing Minato's ZBDD paper); no variable order specified, CS order not tied to BDD order; footnote 6: CS of m products on
+  n variables is O(n·m) for any order (so a large CS of PI(f) needs exponentially many PIs).
+- Consequence: the project's monotone Q is a restriction of (b); a monotone counterexample answers (b) for general f too.
+  For positive families the x⁻ variables are free under zero-suppression (Lemma C), so CS(PI(f)) = ZDD(PI(f)) in the induced
+  order. Written up as proofs/coudert-b.md (Theorem B: with Hayase 1996, neither size is polynomially bounded by the other,
+  even for monotone f and independent best orders). Status: draft, proof-critic review running.
+- Open novelty point: whether a non-monotone "small BDD, large CS of PIs" example was already known (not checked).
+- proof-critic review of proofs/coudert-b.md: **accept with fixes**, all applied (proofs/reviews/coudert-b-2026-12-18.md);
+  §1–§4 → reviewed. Source facts recorded there: Coudert's "left hand side branch is 0" is a slip for the 1-branch (Fig. 3 is
+  exactly Minato's ZDD); Hayase 1996 (RIMS 950) Thm 3.3 + Lemmas 3.2–3.4 give 2^{Ω(√n)} for every order (TOCS'98 theorem
+  numbering unchecked). New: Proposition D (G_m has poly OBDD under every order, O(n·m³ log m)), draft.
