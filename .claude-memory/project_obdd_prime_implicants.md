@@ -34,3 +34,4 @@ type: project
 - 2026-12-18 論文構成案 docs/outline.md 作成（題名案3つ・10章＋付録・投稿先候補 ISAAC/MFCS/TCS/IPL/KR/RESS・提出前チェックリスト）。未決: 題名、投稿先、著者・AI支援の開示方針（ユーザーが決める）
 - 2026-12-18 今井研忘年会（翌週）の余興で話す前提で、今井先生への事前送付資料を Claude Doc として作成: https://claude.ai/artifact/4LpbwgAXgmk98FTT8u1ZsJ （非公開、ユーザーが共有・PDF書き出し）。AI(Claude)利用と「人間の査読は未」を明記。氏名の漢字は推測で書かない（署名は「早瀬」のみ）
 - 2026-12-18 ユーザーの氏名表記は「早瀬 千善」（読み: ハヤセ カズヨシ）。今井先生宛メールの Gmail 下書きを作成（PDF 4 ページ添付。宛先は先生のアドレス不明のため仮にユーザー自身、送信前に差し替え要）。忘年会用スライド 11 枚: https://claude.ai/artifact/A14QuEJ1Y53PnDcdJ59yVs （非公開）
+- 2026-12-18 証明ノート（英語・8p、docs/technote/note.html → ~/Downloads/Hayase_Coudert_q3_proof_note_draft.pdf）を作成し proof-critic で accept with fixes→全修正済み（XAI 段落の誤り: G_m^d@0^n は G_m@1^n と同型、逆転するのは G_m@0^n）。双対化 ZDD 爆発の弱い形は既知（Nakamura–Nishino–Denzumi ISAAC 2024 Thm 12）、新規なのは poly-OBDD 付きの強化のみ。ユーザーが週末にノートを確認してから今井先生へ 2 PDF 添付で送る予定（メール本文は ~/Downloads/今井先生宛メール本文.txt）
