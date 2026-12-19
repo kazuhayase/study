@@ -43,3 +43,10 @@ type: project
   - 残りの任意作業: 補題番号の通し番号化、本文で名前を挙げた文献（Coudert 1994、Rauzy 等）の文献表追加、未読の有料文献、Coudert の残り3問 (1)(4)(5)、論文本体（題名・投稿先・著者・AI開示はユーザーが決める）
   - 教訓: CSV の χPI サイズは OBDD（終端込み）であり ZDD ではない。資料で「ZDD」と書かないこと
 - 2026-12-19 クラウドセッションから参照できるよう、研究関係 5 ファイルを Google Drive の「BDD」フォルダ（マイドライブ直下）にユーザーがコピー: 証明ノート PDF、今井先生向け概要 PDF、メール本文 txt、Coudert SODA'95、TCS の PII_S0304-3975(00)00368-6。出版社 PDF を含むのでフォルダは共有しない。忘年会スライドはファイルではなく Claude アーティファクト（上記リンク）で、PDF 書き出しは未
+- 2026-12-19 引き継ぎ（クラウドセッション、次回は Windows から再開。Mac は OS アップデート）:
+  - 待ち（最優先）: **ユーザー自身が**週末に証明ノート（Drive「BDD」の Hayase_Coudert_q3_proof_note_draft.pdf）をレビュー。先生のレビューではない（取り違えに注意）。指摘が来たら note.html を直し → PDF 再生成 → ノート内の固定コミットを更新。指摘なしなら J:COM から今井先生へ 2 PDF 送付（送信はユーザー）
+  - レビューの見どころとして伝えた箇所: §5.2 補題1–3→定理A（全順序で主項族が指数）、§4 命題D（全順序でOBDD poly）、§6 定理Bと系（主張の強さ）、§7 補題F・命題E（双対側）、§8 は証拠のみ
+  - PR #7（obdd-prime-implicants-xdm4mj → master、draft）: gitleaks が 5 件検出、すべて誤検知（results/family_gm.csv 38/50/95 行と results/n4_n5_ratio_summary.json 88 行の長い小数、docs/lit-citations.md 164 行の DOI）。.gitleaksignore に指紋 5 件を追加する案をユーザーに提示し**未回答**。PR に状況コメント済み。ユーザーの了承なしに ignore しない
+  - python/transcribe.py（デスクトップの WIP、職場の録音名と個人パスを含む）は公開リポジトリに commit しない判断。クラウドでは .git/info/exclude に入れただけで、デスクトップ側の元ファイルはそのまま
+  - Mac の ~/Downloads はクラウドから読めない（Remote Control の共有フォルダ 0 件）。研究ファイルは Drive「BDD」を使う
+  - 研究の次の候補（未選択）: Coudert の残り問 (1)(4)(5)、論文の骨組み（補題番号統一・文献表・下書き）
