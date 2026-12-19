@@ -1,0 +1,7 @@
+# False positives: long decimal ratios and a DOI matched as Japanese phone / My Number patterns.
+f1ca8b6839d1072592effc805f68ab8004d86fd7:obdd-prime-implicants/results/n4_n5_ratio_summary.json:japanese-phone-mobile:88
+f1ca8b6839d1072592effc805f68ab8004d86fd7:obdd-prime-implicants/results/family_gm.csv:japanese-phone-mobile:38
+f1ca8b6839d1072592effc805f68ab8004d86fd7:obdd-prime-implicants/results/family_gm.csv:japanese-phone-mobile:50
+f1ca8b6839d1072592effc805f68ab8004d86fd7:obdd-prime-implicants/results/family_gm.csv:japanese-mynumber:95
+e2ddb701abef2f1ec6bf38bc66bd0a6997be0ae6:obdd-prime-implicants/docs/lit-citations.md:japanese-phone-landline:164
+ebec882d3630d3e7bbe2b4a0a264bd210e0ca742:obdd-prime-implicants/docs/lit-novelty.md:japanese-phone-landline:203
