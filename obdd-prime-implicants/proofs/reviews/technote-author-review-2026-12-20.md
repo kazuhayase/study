@@ -25,3 +25,20 @@ Planned fixes are applied together once the review is finished (then rebuild PDF
 - §4 explain (k+1)p+2: states (w, L mod p) for w = 0..k, plus "w = k+1" and "w >= k+2" (L irrelevant there); not terminals.
 - §4 split the count: a-block m levels x O(mp) = O(m^2 p); y-block only p+3 subfunctions at the cut
   (p conjunctions of t variables: <= pr nodes; threshold [|y|>=t]: O(r^2)); so O(m^2 p + pr + r^2), not (m+r)((k+1)p+2).
+
+## Round 2 (2026-12-20)
+- Wants a figure for the level-(k+1) prime implicants: for |a| = k+1, (a, y) is a PI iff |y| = t and y not in C_a.
+  Use the m=4 worked example (k=2, p=5, r=4, t=2, codes 1100,1010,1001,0110,0101):
+  | a | L(a) | C_a (j -> code(L-j)) | PI y |
+  |---|---|---|---|
+  | {1,2,3} | 1 | 1->1100, 2->0101, 3->0110 | 1010, 1001, 0011 |
+  | {1,2,4} | 2 | 1->1010, 2->1100, 4->0110 | 1001, 0101, 0011 |
+  | {1,3,4} | 3 | 1->1001, 3->1100, 4->0101 | 1010, 0110, 0011 |
+  | {2,3,4} | 4 | 2->1001, 3->1010, 4->1100 | 0110, 0101, 0011 |
+  Explain why y in C_a fails (dropping a_j lands on |a|=k with L-j and y >= code(L-j) -> still true, not minimal),
+  and that 0011 (a non-codeword of weight t) is always allowed.
+- Make explicit: C_a is a SET of k+1 codewords (not a bitwise union); a has weight k+1 (not t).
+- Make explicit: the exponential lower bound comes from the number of DISTINCT sets C_a (>= C(m,k+1)/p),
+  i.e. distinct subfunctions after the a-block, not from the number of PIs (a large PI count alone does not force a large ZDD).
+- §4: [y >= code(l)] is the AND of the t variables y_i with code(l)_i = 1 (e.g. code = 1100 -> y1 AND y2), a chain of t nodes;
+  C(r, t) is the number of candidate codewords, not the size of one function.
