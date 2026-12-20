@@ -78,3 +78,5 @@ Planned fixes are applied together once the review is finished (then rebuild PDF
   (they cover other operations). Max via the dual of G_m is plausible but UNVERIFIED.
   Before writing: re-read their paper's remark and send the claim through proof-critic.
 - §7: author has read it; Lemma F table (three types of maximal false points) would help as a figure/table.
+- §8 Table 2: add a ratio column chi-PI(G_m)/G_m (growth ~1.7-2x per step vs proven 2^{1/3}), explain the columns in the
+  caption (all are OBDD sizes, not ZDD), and say explicitly that the table uses pi_0 only (no evidence for "every order").
