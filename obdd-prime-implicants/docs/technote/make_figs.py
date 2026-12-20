@@ -139,27 +139,32 @@ def fig_slices():
         x0 = 260 - gap * (n - 1) / 2
         for i, s in enumerate(subs):
             pos[s] = (x0 + gap * i, Y[w])
-    b = []
+    b = [text(10, 16, "inputs a ∈ {0,1}⁴ ordered by inclusion (Hasse diagram of the cube) — not a decision diagram",
+              11, "start", fill="#555")]
+    for s_ in pos:
+        x, y = pos[s_]
+        pos[s_] = (x, y + 14)
     bands = [(4, "#fdecea", "|a| ≥ k+2 = 4:  G = 1"), (3, "#fef5e7", "|a| = k+1 = 3:  G = [ |y| ≥ t ]"),
              (2, "#eaf2f8", "|a| = k = 2:  G = [ y ≥ code(L(a)) ]"), (1, "#f4f6f6", "|a| &lt; k:  G = 0")]
     for w, col, lab in bands:
-        top, bot = (Y[w] - 18, Y[w] + 18) if w != 2 else (Y[w] - 22, Y[w] + 38)
+        Yw = Y[w] + 14
+        top, bot = (Yw - 16, Yw + 16) if w != 2 else (Yw - 18, Yw + 36)
         if w == 1:
-            top, bot = Y[1] - 18, Y[0] + 18
+            top, bot = Yw - 16, Y[0] + 14 + 16
         b.append(f'<rect x="0" y="{top}" width="740" height="{bot-top}" fill="{col}"/>')
         b.append(text(530, (top + bot) / 2 + 4, lab, 12, "start"))
-    for s, (x, y) in pos.items():
+    for s_, (x, y) in pos.items():
         for t_, (x2, y2) in pos.items():
-            if len(t_) == len(s) + 1 and set(s) <= set(t_):
-                b.append(f'<line x1="{x}" y1="{y}" x2="{x2}" y2="{y2}" stroke="#bbb" stroke-width="0.8"/>')
-    for s, (x, y) in pos.items():
-        lab = "{" + ",".join(map(str, s)) + "}" if s else "∅"
-        b.append(f'<rect x="{x-24}" y="{y-10}" width="48" height="20" rx="9" fill="#fff" stroke="#333"/>')
+            if len(t_) == len(s_) + 1 and set(s_) <= set(t_):
+                y2b = y2 + (36 if len(t_) == 2 else 8)  # start below the L/codeword annotation
+                b.append(f'<line x1="{x}" y1="{y-8}" x2="{x2}" y2="{y2b}" stroke="#bbb" stroke-width="0.8"/>')
+    for s_, (x, y) in pos.items():
+        lab = "{" + ",".join(map(str, s_)) + "}" if s_ else "∅"
         b.append(text(x, y + 4, lab, 11))
-        if len(s) == 2:
-            b.append(text(x, y + 24, f"L={L(s)}", 10, fill="#1f4e79"))
-            b.append(text(x, y + 35, CODES[L(s)], 10, fill="#1f4e79", style='font-family="monospace"'))
-    return svg(740, 350, "".join(b))
+        if len(s_) == 2:
+            b.append(text(x, y + 20, f"L={L(s_)}", 10, fill="#1f4e79"))
+            b.append(text(x, y + 31, CODES[L(s_)], 10, fill="#1f4e79", style='font-family="monospace"'))
+    return svg(740, 365, "".join(b))
 
 
 # ---------------------------------------------------------------- Fig 4
@@ -241,25 +246,43 @@ def fig_obdd_states():
         wbox = 64
         b.append(f'<rect x="{x-wbox/2}" y="{y-11}" width="{wbox}" height="22" fill="#eaf2f8" stroke="#1f4e79"/>')
         b.append(text(x, y + 4, f_, 10))
-    b.append(text(W / 2, ycut + 34, "node label  w,L  = weight read so far (≤ k) and L mod p;  k+1, ≥k+2: weight reached, L no longer needed",
-                  11))
-    b.append(legend(W / 2 - 80, ycut + 52))
-    return svg(W, ycut + 64, "".join(b))
+    # y-block: two of the p+3 boxes expanded into their sub-OBDDs over y1..y4
+    rows = [ycut + 70 + 50 * i for i in range(5)]
+    for i in range(4):
+        b.append(text(22, rows[i] + 4, f"y{i+1}", 12, style='font-style="italic"'))
+    xa, xt = fpos["y ≥ 1100"][0], fpos["|y| ≥ 2"][0]
+    T0, T1 = (xa - 50, rows[4]), (xt - 70, rows[4])
+    b += [term(*T0, "0"), term(*T1, "1")]
+    # conjunction y1 AND y2 (t = 2 nodes)
+    c1, c2 = (xa, rows[0]), (xa, rows[1])
+    b += [f'<line x1="{xa}" y1="{ycut+11}" x2="{xa}" y2="{rows[0]-13}" stroke="#1f4e79" stroke-dasharray="1,3"/>',
+          node(*c1, "y_1"), node(*c2, "y_2"), edge(*c1, *c2), edge(*c1, *T0, zero=True, r2=12),
+          edge(*c2, *T1, r2=12), edge(*c2, *T0, zero=True, r2=12)]
+    # threshold |y| >= 2: node (level, count)
+    tp = {(1, 0): (xt, rows[0]), (2, 0): (xt - 40, rows[1]), (2, 1): (xt + 40, rows[1]),
+          (3, 0): (xt - 40, rows[2]), (3, 1): (xt + 40, rows[2]), (4, 1): (xt, rows[3])}
+    b.append(f'<line x1="{xt}" y1="{ycut+11}" x2="{xt}" y2="{rows[0]-13}" stroke="#1f4e79" stroke-dasharray="1,3"/>')
+    def tgt(lv, c):
+        if c >= 2:
+            return T1
+        if c + (4 - lv + 1) < 2:
+            return T0
+        return tp[(lv, c)]
+    for (lv, c), (x, y) in tp.items():
+        b.append(node(x, y, f"y_{lv}"))
+        for bit in (0, 1):
+            nx = tgt(lv + 1, c + bit) if lv < 4 else (T1 if c + bit >= 2 else T0)
+            isterm = nx in (T0, T1)
+            b.append(edge(x, y, *nx, zero=not bit, r2=12 if isterm else 13))
+    b.append(text(xa - 22, rows[0] - 22, "y₁ ∧ y₂: t nodes", 10, "end", fill="#1f4e79"))
+    b.append(text(xt + 62, rows[0] + 4, "|y| ≥ 2: count the ones, O(rt) nodes", 10, "start", fill="#1f4e79"))
+    b.append(text(W / 2, rows[4] + 34, "each box is the root of a sub-OBDD over y (two of them expanded); "
+                  "node label  w,L  = weight read so far (≤ k) and L mod p;  k+1, ≥k+2: L no longer needed", 10))
+    b.append(legend(W / 2 - 80, rows[4] + 52))
+    return svg(W, rows[4] + 64, "".join(b))
 
 
 # ---------------------------------------------------------------- Fig 5
-def fig_and_chain():
-    """[y >= 1100] = y1 AND y2: one node per variable (t nodes)."""
-    b = [node(60, 25, "y₁"), node(60, 85, "y₂"), term(60, 145, "1"), term(150, 145, "0"),
-         edge(60, 25, 60, 85), edge(60, 85, 60, 145, r2=11), edge(60, 25, 150, 145, zero=True, r2=12),
-         edge(60, 85, 150, 145, zero=True, r2=12), text(200, 55, "[ y ≥ 1100 ] = y₁ ∧ y₂", 12, "start"),
-         text(200, 75, "one node per tested variable:", 11, "start"),
-         text(200, 90, "t nodes for one codeword,", 11, "start"),
-         text(200, 105, "≤ p·t ≤ pr nodes for all p codewords", 11, "start")]
-    return svg(440, 165, "".join(b))
-
-
-# ---------------------------------------------------------------- Fig 6
 def fig_restriction():
     """Lemma 2: bypassing a y-node (y*_j = 1) and, in a ZDD, an edge that skips y_i with y*_i = 1."""
     b = [text(130, 16, "(a) OBDD: y-node bypassed (y*ⱼ = 1)", 12)]
@@ -284,8 +307,7 @@ def fig_restriction():
 def main():
     OUT.mkdir(exist_ok=True)
     figs = {"fig1_pi_cube.svg": fig_pi_cube(), "fig2_zdd_cs.svg": fig_zdd_cs(), "fig3_slices.svg": fig_slices(),
-            "fig4_obdd_states.svg": fig_obdd_states(), "fig5_and_chain.svg": fig_and_chain(),
-            "fig6_restriction.svg": fig_restriction()}
+            "fig4_obdd_states.svg": fig_obdd_states(), "fig5_restriction.svg": fig_restriction()}
     for name, s in figs.items():
         (OUT / name).write_text(s, encoding="utf-8")
         print("wrote", OUT / name)
