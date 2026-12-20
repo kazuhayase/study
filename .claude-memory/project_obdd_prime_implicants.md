@@ -61,3 +61,6 @@ type: project
   - ユーザーが今井先生に送る（要約PDF + ノート _20261220b.pdf、本文は Drive BDD の今井先生宛メール本文_20261220.txt）
   - 未了: HIT の記述を JSAI 2013 の本文で確認する。Nakamura の Min との比較をノートに入れるかどうか（論文を読み直してから proof-critic）。有料で未読の文献（Coudert–Madre, Knuth 7.1.4, Rauzy 2001）。Coudert の問い (1)(4)(5)。論文の骨子
   - 運用: PR #8 は購読中で CI は緑。ノートの PDF を作り直すときは scratchpad に置いた MathJax と build_pdf.js を使う（新しいセッションでは `npm i mathjax@3` から）
+- 2026-12-21（日本時間）: 方針変更。今井先生へは忘年会の余興ではなく、証明の相談（レビューのお願い）として送る。忘年会は 12/22。
+  - 要約の Claude Doc を書き換えた: 余興の文を削除し、冒頭と結びをレビュー依頼に変更、日付を 12/21 に。PDF はユーザーが Doc から書き出す（Drive の Coudert_answer_Hayase.pdf は旧版のまま）
+  - メール本文: Drive BDD「今井先生宛メール本文_20261221.txt」（id 11mphE7na5jNckHPHt60UBTgjXHtQV1b-）。件名「…証明のご相談」。_20261220.txt は古い版
