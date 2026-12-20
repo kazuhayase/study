@@ -70,3 +70,11 @@ Planned fixes are applied together once the review is finished (then rebuild PDF
 - After Theorem A: define the ZDD Min operation (Min(F) = inclusion-minimal members of F) and say that for an
   upward-closed F (true points of monotone f) Min(F) = PI(f); Nakamura et al.'s blow-up families are not upward closed.
 - Theorem B: author has read it; consider a one-line reading guide ((i) = BDD large / CS small, (ii) = reverse; both every order).
+- Comparison with Nakamura–Nishino–Denzumi Thm 11 (Min blow-up) — candidate selling point, NOT yet in the note:
+  the true-point family of G_m satisfies their hypotheses (ZDD poly under every order, via Prop. D and the O(n) ZDD/OBDD factor)
+  and Min of it = PI(G_m) is 2^{Omega(n)} under every order (Theorem A). Theirs: non-upward-closed input, 2^{Omega(sqrt n)}
+  (n = O(m^2) ground elements); they remark that a stronger, closer-to-2^{Omega(n)} example is open.
+  So for Min, ours implies theirs as an existence statement and improves the exponent; not an inclusion of theorems
+  (they cover other operations). Max via the dual of G_m is plausible but UNVERIFIED.
+  Before writing: re-read their paper's remark and send the claim through proof-critic.
+- §7: author has read it; Lemma F table (three types of maximal false points) would help as a figure/table.
