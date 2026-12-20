@@ -42,3 +42,6 @@ Planned fixes are applied together once the review is finished (then rebuild PDF
   i.e. distinct subfunctions after the a-block, not from the number of PIs (a large PI count alone does not force a large ZDD).
 - §4: [y >= code(l)] is the AND of the t variables y_i with code(l)_i = 1 (e.g. code = 1100 -> y1 AND y2), a chain of t nodes;
   C(r, t) is the number of candidate codewords, not the size of one function.
+- Notation trap found by the author: L(a) = sum_j j*a_j was read with a_j as the index value (1+4+9).
+  Write L(a) = sum_{j in supp(a)} j mod p, with a worked value (L({1,2,3}) = 6 = 1 mod 5),
+  and write C_a = { code(L(a - e_j)) : j in supp(a) }, noting L(a - e_j) = L(a) - j (drop bit j -> subtract its index j, not 1).
