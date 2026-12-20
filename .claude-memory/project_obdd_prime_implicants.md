@@ -54,5 +54,6 @@ type: project
 - 2026-12-20 ユーザーが証明ノートを §1–§9 まで自分でレビュー（質問と回答は proofs/reviews/technote-author-review-2026-12-20.md）。指摘をまとめて反映: 記法（1[P]、supp、[n]）、Bertrand、code を辞書順に固定、m=4 の具体例（表1,2,4、図3–5）、slice-function trick の解説、§4 の数え方、§5.1 の数え上げ、Lemma 3 の方針と存在条件の計算、Theorem A の証明の連鎖、Min の定義、§8 の比の列。図 6 枚は docs/technote/make_figs.py で生成（fig/*.svg）。proof-critic: accept with fixes → 反映済み（technote-revision-2026-12-20.md）
   - PDF ビルド: `MATHJAX_JS=<node_modules/mathjax/es5/tex-svg.js> node docs/technote/build_pdf.js out.pdf`（クラウドでは jsdelivr に届かないので npm の mathjax@3 を差し込む）。ノート内リンクは 30107a4e5b8e に固定
   - 新しい PDF（12p）を Drive「BDD」に Hayase_Coudert_q3_proof_note_draft_20261220.pdf としてアップロード（旧版 18 日付はユーザーのファイルなので残したまま）
+  - 2回目の改訂（dbdf32f, 9e46e3e）: 図3はハッセ図だと明記、y部分OBDDを図4下部に統合（旧図5は削除、旧図6→図5）、§7でTr/HIT/MINを定義、旧§8→付録A（Table A.1）、旧§9→§8。proof-critic（technote-revision2）: accept with fixes、適用済み。PDFは Drive BDD に ..._20261220b.pdf として保存（id 1hk96w0UMApUJPWVhAyYJRV6a7mE78vXN）。未了: HITの記述をJSAI 2013の本文で確認。次は、ユーザーがPDFを確認してから今井先生に送る
   - 次: ユーザーが新 PDF を確認 → 今井先生へ送付（概要 4p は未修正）。Nakamura らとの Min 比較（上に閉じた入力・指数 n 対 √n）は論文の該当箇所を読み直し、proof-critic で確認してから書く
   - 教訓: §8 の表の数値を口頭で説明したとき列を読み違えた（χPI(G^d) の列と |PI| の列）。表の数値を引用するときは元の HTML から列を確認する

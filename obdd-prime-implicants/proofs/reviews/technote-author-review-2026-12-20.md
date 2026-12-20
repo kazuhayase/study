@@ -86,3 +86,20 @@ Applied in commits fba0f69 and 30107a4 (all items above except the Nakamura comp
 re-reading their paper and a proof-critic check). Revision reviewed: technote-revision-2026-12-20.md
 (accept with fixes; fixes applied). PDF (12 pages) uploaded to Drive folder "BDD" as
 Hayase_Coudert_q3_proof_note_draft_20261220.pdf; link in the note pinned to 30107a4e5b8e.
+
+## Second round (2026-12-20, after reading the 20261220 PDF)
+Author comments:
+- Fig. 3 looked like a BDD/ZDD.
+- Fig. 4 and Fig. 5 should be linked: the y sub-BDD hangs below Fig. 4.
+- Tr and HIT were not explained.
+- The main text should keep only asymptotic results, with the small-n computations in an appendix.
+
+Applied in dbdf32f:
+- Fig. 3 is redrawn as a labelled Hasse diagram, with the edges kept clear of the annotations.
+- The y sub-OBDDs (the conjunction and the threshold) are drawn at the bottom of Fig. 4. The old Fig. 5 is removed, and the old Fig. 6 is now Fig. 5.
+- Tr and the transversal/f^d facts are defined in §7, and HIT/MIN are described in the Toda–Minato paragraph.
+- The old §8 is now Appendix A (Table A.1), and the old §9 is now §8.
+
+Reviewed in technote-revision2-2026-12-20.md: accept with fixes, all nits applied. The link is pinned to dbdf32f93df4. The new PDF is in Drive "BDD" as Hayase_Coudert_q3_proof_note_draft_20261220b.pdf.
+
+Open: check the HIT step against the JSAI 2013 text (notes.md records only the MIN step as read).
