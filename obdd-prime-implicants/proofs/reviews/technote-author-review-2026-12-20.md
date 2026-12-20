@@ -47,3 +47,6 @@ Planned fixes are applied together once the review is finished (then rebuild PDF
   and write C_a = { code(L(a - e_j)) : j in supp(a) }, noting L(a - e_j) = L(a) - j (drop bit j -> subtract its index j, not 1).
 - Prop. D proof: "(c(a_P), L(a_P) mod p, y_Q)" -> drop the redundant "mod p" (L is already defined mod p in §3).
   Keep the reduction in L(a) = L(a_P) + L(a_{P'}) (sum in Z_p). Author confirms the rest of Prop. D is clear.
+- §5.1: "code(L(a)-j)" (line 1) vs "code(L(a)-j mod p)" (line 2) is an inconsistency, no intended difference.
+  Fix: state once in §3 that arithmetic on L-values is in Z_p (j in [m] read as a residue; distinct since p > m),
+  and write code(L(a - e_j)) everywhere.
