@@ -54,3 +54,11 @@ Planned fixes are applied together once the review is finished (then rebuild PDF
   (code injective); (T_a, v = L(a)) determines supp(a) = v - T_a; v has p values -> at most p vectors per set.
   Not every v is consistent (upper bound only). Example m=4: a={1,2,3}, T={0,4,3}; v=1 gives {1,2,3};
   v=2 gives {2,3,4} but L({2,3,4}) = 4 != 2, so it is not a second preimage.
+- §5.2 Lemma 1: add the m=4 worked table (l=4, y*=0101: R=1 exactly for {1,2,4}, {2,3,4}, {1,3}), note iota is read "iota",
+  note y* in C_a <=> iota(a) in supp(a), and that iota = 0 or > m is automatically outside supp(a).
+- §5.2 Lemma 2: figure of the edge redirection (y-nodes bypassed to their y*-child; ZDD: skipped y_i with y*_i = 1 -> 0-terminal),
+  plus one sentence on why it is needed (orders may interleave a and y).
+- §5.2 Lemma 3: add a roadmap paragraph before the proof (fooling-set argument at the cut after s variables; both alpha of
+  weight w so (alpha, beta) lands on slice k+1; case Delta = 0 = same sum but different set, case Delta != 0 = shift by Delta;
+  existence of beta from the Dias da Silva–Hamidoune bound). Also spell out how (h-1)(|U|-1-h) >= p-1 comes from
+  min(p, h'|X| - h'^2 + 1) with h' = h-1, |X| >= |U|-2.
