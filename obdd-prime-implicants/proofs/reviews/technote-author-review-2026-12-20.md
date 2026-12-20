@@ -50,3 +50,7 @@ Planned fixes are applied together once the review is finished (then rebuild PDF
 - §5.1: "code(L(a)-j)" (line 1) vs "code(L(a)-j mod p)" (line 2) is an inconsistency, no intended difference.
   Fix: state once in §3 that arithmetic on L-values is in Z_p (j in [m] read as a residue; distinct since p > m),
   and write code(L(a - e_j)) everywhere.
+- §5.1 "at most p vectors a share a set": expand. Define T_a = {L(a) - j : j in supp(a)} subset of Z_p; C_a determines T_a
+  (code injective); (T_a, v = L(a)) determines supp(a) = v - T_a; v has p values -> at most p vectors per set.
+  Not every v is consistent (upper bound only). Example m=4: a={1,2,3}, T={0,4,3}; v=1 gives {1,2,3};
+  v=2 gives {2,3,4} but L({2,3,4}) = 4 != 2, so it is not a second preimage.
