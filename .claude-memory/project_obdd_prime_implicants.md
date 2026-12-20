@@ -64,3 +64,4 @@ type: project
 - 2026-12-21（日本時間）: 方針変更。今井先生へは忘年会の余興ではなく、証明の相談（レビューのお願い）として送る。忘年会は 12/22。
   - 要約の Claude Doc を書き換えた: 余興の文を削除し、冒頭と結びをレビュー依頼に変更、日付を 12/21 に。PDF はユーザーが Doc から書き出す（Drive の Coudert_answer_Hayase.pdf は旧版のまま）
   - メール本文: Drive BDD「今井先生宛メール本文_20261221.txt」（id 11mphE7na5jNckHPHt60UBTgjXHtQV1b-）。件名「…証明のご相談」。_20261220.txt は古い版
+  - 要約の新しい PDF を Drive BDD に Coudert_answer_Hayase_20261221.pdf として保存（id 1bzw3DiNVUjxw9Eo2jR7ydnt-NLtMkvE5、4ページ、余興の文言なし）。メール本文の最終版は「今井先生宛メール本文_20261221b.txt」（id 1Vy6Eh1uJA-3Qdra_t_Z_rGT5LtprfkKD、添付名を新しい要約に合わせた）。_20261220.txt と _20261221.txt は古い版
