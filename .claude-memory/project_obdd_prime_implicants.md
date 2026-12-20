@@ -57,3 +57,7 @@ type: project
   - 2回目の改訂（dbdf32f, 9e46e3e）: 図3はハッセ図だと明記、y部分OBDDを図4下部に統合（旧図5は削除、旧図6→図5）、§7でTr/HIT/MINを定義、旧§8→付録A（Table A.1）、旧§9→§8。proof-critic（technote-revision2）: accept with fixes、適用済み。PDFは Drive BDD に ..._20261220b.pdf として保存（id 1hk96w0UMApUJPWVhAyYJRV6a7mE78vXN）。未了: HITの記述をJSAI 2013の本文で確認。ユーザーはPDFを確認済み。4ページの要約（Coudert_answer_Hayase.pdf）は主張が改訂ノートと一致しているので変更しない。メール本文の修正版（添付ファイル名を _20261220b.pdf・12ページに変更）を Drive BDD に「今井先生宛メール本文_20261220.txt」として作成（id 1SgIl_3Vviyyuid4BCp5F4ePlx3-376oi）。次は、ユーザーが J:COM のアドレスから今井先生に送る
   - 次: ユーザーが新 PDF を確認 → 今井先生へ送付（概要 4p は未修正）。Nakamura らとの Min 比較（上に閉じた入力・指数 n 対 √n）は論文の該当箇所を読み直し、proof-critic で確認してから書く
   - 教訓: §8 の表の数値を口頭で説明したとき列を読み違えた（χPI(G^d) の列と |PI| の列）。表の数値を引用するときは元の HTML から列を確認する
+- 2026-12-20 セッション終了時の引き継ぎ（次回はここから）:
+  - ユーザーが今井先生に送る（要約PDF + ノート _20261220b.pdf、本文は Drive BDD の今井先生宛メール本文_20261220.txt）
+  - 未了: HIT の記述を JSAI 2013 の本文で確認する。Nakamura の Min との比較をノートに入れるかどうか（論文を読み直してから proof-critic）。有料で未読の文献（Coudert–Madre, Knuth 7.1.4, Rauzy 2001）。Coudert の問い (1)(4)(5)。論文の骨子
+  - 運用: PR #8 は購読中で CI は緑。ノートの PDF を作り直すときは scratchpad に置いた MathJax と build_pdf.js を使う（新しいセッションでは `npm i mathjax@3` から）
