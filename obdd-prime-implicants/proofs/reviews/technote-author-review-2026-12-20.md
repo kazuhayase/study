@@ -62,3 +62,8 @@ Planned fixes are applied together once the review is finished (then rebuild PDF
   weight w so (alpha, beta) lands on slice k+1; case Delta = 0 = same sum but different set, case Delta != 0 = shift by Delta;
   existence of beta from the Dias da Silva–Hamidoune bound). Also spell out how (h-1)(|U|-1-h) >= p-1 comes from
   min(p, h'|X| - h'^2 + 1) with h' = h-1, |X| >= |U|-2.
+- Lemma 3 proof: show the computation |X| >= |U|-2 (equality when b' in U; |U|-1 when b' outside U), then
+  h'|X| - h'^2 + 1 >= (h-1)(|U|-2) - (h-1)^2 + 1 = (h-1)(|U|-1-h) + 1 (increasing in |X|).
+- Theorem A proof is one line ("§4 and Lemmas 1–3"): expand to the chain
+  any sigma: Lemma 2 -> R's diagram (order sigma|a) -> Lemma 3 (uses Lemma 1's form) -> >= C(s,w); w = floor(m/6);
+  then 2^{Omega(n)} since n = m + O(log m). Note that the upper bound only needs pi_0 (Prop. D gives every order).
