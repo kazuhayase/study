@@ -67,3 +67,6 @@ Planned fixes are applied together once the review is finished (then rebuild PDF
 - Theorem A proof is one line ("§4 and Lemmas 1–3"): expand to the chain
   any sigma: Lemma 2 -> R's diagram (order sigma|a) -> Lemma 3 (uses Lemma 1's form) -> >= C(s,w); w = floor(m/6);
   then 2^{Omega(n)} since n = m + O(log m). Note that the upper bound only needs pi_0 (Prop. D gives every order).
+- After Theorem A: define the ZDD Min operation (Min(F) = inclusion-minimal members of F) and say that for an
+  upward-closed F (true points of monotone f) Min(F) = PI(f); Nakamura et al.'s blow-up families are not upward closed.
+- Theorem B: author has read it; consider a one-line reading guide ((i) = BDD large / CS small, (ii) = reverse; both every order).
