@@ -80,3 +80,9 @@ Planned fixes are applied together once the review is finished (then rebuild PDF
 - §7: author has read it; Lemma F table (three types of maximal false points) would help as a figure/table.
 - §8 Table 2: add a ratio column chi-PI(G_m)/G_m (growth ~1.7-2x per step vs proven 2^{1/3}), explain the columns in the
   caption (all are OBDD sizes, not ZDD), and say explicitly that the table uses pi_0 only (no evidence for "every order").
+
+## Status (2026-12-20)
+Applied in commits fba0f69 and 30107a4 (all items above except the Nakamura comparison, which waits for
+re-reading their paper and a proof-critic check). Revision reviewed: technote-revision-2026-12-20.md
+(accept with fixes; fixes applied). PDF (12 pages) uploaded to Drive folder "BDD" as
+Hayase_Coudert_q3_proof_note_draft_20261220.pdf; link in the note pinned to 30107a4e5b8e.

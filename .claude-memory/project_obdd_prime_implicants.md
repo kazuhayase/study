@@ -51,3 +51,8 @@ type: project
   - python/transcribe.py（デスクトップの WIP、職場の録音名と個人パスを含む）は公開リポジトリに commit しない判断。クラウドでは .git/info/exclude に入れただけで、デスクトップ側の元ファイルはそのまま
   - Mac の ~/Downloads はクラウドから読めない（Remote Control の共有フォルダ 0 件）。研究ファイルは Drive「BDD」を使う
   - 研究の次の候補（未選択）: Coudert の残り問 (1)(4)(5)、論文の骨組み（補題番号統一・文献表・下書き）
+- 2026-12-20 ユーザーが証明ノートを §1–§9 まで自分でレビュー（質問と回答は proofs/reviews/technote-author-review-2026-12-20.md）。指摘をまとめて反映: 記法（1[P]、supp、[n]）、Bertrand、code を辞書順に固定、m=4 の具体例（表1,2,4、図3–5）、slice-function trick の解説、§4 の数え方、§5.1 の数え上げ、Lemma 3 の方針と存在条件の計算、Theorem A の証明の連鎖、Min の定義、§8 の比の列。図 6 枚は docs/technote/make_figs.py で生成（fig/*.svg）。proof-critic: accept with fixes → 反映済み（technote-revision-2026-12-20.md）
+  - PDF ビルド: `MATHJAX_JS=<node_modules/mathjax/es5/tex-svg.js> node docs/technote/build_pdf.js out.pdf`（クラウドでは jsdelivr に届かないので npm の mathjax@3 を差し込む）。ノート内リンクは 30107a4e5b8e に固定
+  - 新しい PDF（12p）を Drive「BDD」に Hayase_Coudert_q3_proof_note_draft_20261220.pdf としてアップロード（旧版 18 日付はユーザーのファイルなので残したまま）
+  - 次: ユーザーが新 PDF を確認 → 今井先生へ送付（概要 4p は未修正）。Nakamura らとの Min 比較（上に閉じた入力・指数 n 対 √n）は論文の該当箇所を読み直し、proof-critic で確認してから書く
+  - 教訓: §8 の表の数値を口頭で説明したとき列を読み違えた（χPI(G^d) の列と |PI| の列）。表の数値を引用するときは元の HTML から列を確認する
