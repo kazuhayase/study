@@ -16,6 +16,7 @@ Contains multiple independent sub-projects for LLM/AI experiments, ML seminars, 
 | `mls-seminar` | Jupyter-based ML/statistics environment. Pin-versioned `requirements.txt` |
 | `talent-mgmt-db` | HR data consolidation DB using DuckDB (local) + Snowflake (prod) |
 | `prompts/` | Prompt library with templates |
+| `obdd-prime-implicants` | Research on Coudert's open question (OBDD of a monotone function vs. its prime implicants), follow-up to Hayase 1996. Has its own CLAUDE.md and sub-agents — start Claude Code from that directory |
 
 ## Language
 
