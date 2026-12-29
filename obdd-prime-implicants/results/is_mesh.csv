@@ -1,0 +1,31 @@
+# script=experiments/is_mesh.py
+# parameters=min_k=2,max_k=7,try_k6=True,seed=12345
+# git_commit=e2ddb701abef2f1ec6bf38bc66bd0a6997be0ae6
+# timestamp=2026-12-16T13:15:05+0900
+# orders: row_major, col_major, random_seed_<seed>, sifted (dd Rudell sifting, applied separately to f and to chi(PI(f)) under 'sifted')
+# sanity_check_PI_equals_edge_set: k=2:True;k=3:True;k=4:True
+k,n,order_name,size_f,size_PI,wall_seconds
+2,4,row_major,8,11,0.000
+2,4,col_major,8,11,0.000
+2,4,random_seed_12345,8,11,0.000
+2,4,sifted,6,8,0.000
+3,9,row_major,31,35,0.001
+3,9,col_major,31,35,0.001
+3,9,random_seed_12345,33,36,0.001
+3,9,sifted,24,32,0.004
+4,16,row_major,92,79,0.004
+4,16,col_major,92,79,0.004
+4,16,random_seed_12345,203,94,0.008
+4,16,sifted,75,73,0.021
+5,25,row_major,243,149,0.015
+5,25,col_major,243,149,0.015
+5,25,random_seed_12345,2155,206,0.103
+5,25,sifted,195,138,0.086
+6,36,row_major,584,251,0.051
+6,36,col_major,584,251,0.049
+6,36,random_seed_12345,28177,408,1.767
+6,36,sifted,450,225,0.299
+7,49,row_major,1322,391,0.159
+7,49,col_major,1322,391,0.147
+7,49,random_seed_12345,351145,727,33.996
+7,49,sifted,968,348,0.878

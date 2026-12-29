@@ -1,0 +1,15 @@
+# Pinned exact versions resolved into experiments/.venv (Python 3.13, via
+# `uv venv --python 3.13 experiments/.venv`). Install with:
+#   uv pip install --python experiments/.venv/bin/python -r experiments/requirements.txt
+#
+# dd is used with its pure-Python `dd.autoref` backend (no CUDD build
+# required). CUDD (`dd.cudd`) was not attempted: autoref is sufficient and
+# fast enough for every script in this directory (see experiments/README.md).
+dd==0.6.0
+pytest==9.2.0
+numpy==2.5.5
+
+# transitive dependencies of dd (pinned for full reproducibility)
+networkx==3.7
+ply==3.10
+astutils==0.0.6

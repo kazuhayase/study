@@ -1,0 +1,11 @@
+# script=experiments/ratio_summary.py
+# parameters=min_n=1,max_n=5,seed=0
+# git_commit=cc0b1a529d709cb29828cc28213f5ba239865a03
+# timestamp=2026-12-16T13:13:13+0900
+# note=Same variable order pi used for f and chi(PI(f)) (Q-same regime). ALL n! orders and ALL monotone functions on n variables enumerated exhaustively (no sampling). Small-n exhaustive data is evidence, not proof, of any asymptotic statement.
+n,n_functions,n_orders,n_checked,max_ratio,max_ratio_table,max_ratio_order,max_ratio_size_f,max_ratio_size_chi,max_diff,max_diff_table,max_diff_order,max_diff_size_f,max_diff_size_chi,wall_seconds
+1,3,1,3,1.5,11,v0,2,3,1,11,v0,2,3,0.00
+2,6,2,12,2.0,1111,v0|v1,2,4,2,1111,v0|v1,2,4,0.00
+3,20,6,120,2.5,11111111,v0|v1|v2,2,5,3,00111111,v0|v2|v1,4,7,0.01
+4,168,24,4032,3.0,1111111111111111,v0|v1|v2|v3,2,6,5,0000111111111111,v0|v2|v3|v1,4,9,0.65
+5,7581,120,909720,3.5,11111111111111111111111111111111,v0|v1|v2|v3|v4,2,7,7,00000000000011110011001111111111,v0|v3|v4|v2|v1,6,13,347.16
